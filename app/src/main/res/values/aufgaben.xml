@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string-array name="wahrheiten" >
-        <item>Was ist das peinlichste, was dir je passiert ist?</item>
-        <item>Wie viele Jungen / Mädchen hast du schon geküsst?</item>
+    <string-array name="wahrheiten">
+        <!-- Bestehende Wahrheiten (bereinigt) -->
+        <item>Was ist das Peinlichste, was dir je passiert ist?</item>
+        <item>Wie viele Leute hast du schon geküsst?</item>
         <item>Hast du schon einmal eine Person des gleichen Geschlechts geküsst?</item>
         <item>In wen bist du verliebt?</item>
         <item>Welches Tier passt am besten zu dir und warum?</item>
@@ -17,166 +18,517 @@
         <item>Mit welcher berühmten Person würdest du gerne einmal eine Nacht verbringen?</item>
         <item>Wohin würdest du dich jetzt am liebsten beamen?</item>
         <item>Wer aus der Runde, glaubst du, hat den größten Brustumfang?</item>
-        <item>Du musst einen Star heiraten, wen?</item>
+        <item>Du musst einen Star heiraten – wen?</item>
         <item>Wen aus der Runde würdest du auf eine einsame Insel mitnehmen?</item>
         <item>Welche Straftat hast du schon mal begangen?</item>
         <item>Wo und mit wem war dein erster Kuss?</item>
         <item>Hast du schon einmal Drogen genommen? (außer Alkohol und Tabak)</item>
         <item>Wer aus der Runde sollte am dringendsten zum Friseur?</item>
-        <item>Was würdest du tun, wenn du für einen Monat ein Mann/eine Frau wärst?</item>
+        <item>Was würdest du tun, wenn du für einen Monat das andere Geschlecht wärst?</item>
         <item>Welches wirklich kindische Verhalten hast du immer noch?</item>
-        <item>Hast du schon einmal jemanden für etwas beschuldigt, an dem du Schuld warst? Und was war es?</item>
+        <item>Hast du schon einmal jemanden für etwas beschuldigt, an dem du schuld warst? Und was war es?</item>
         <item>Mit welcher Person im Raum würdest du am ehesten knutschen?</item>
         <item>Welches ist der merkwürdigste Ort, an dem du gepinkelt hast?</item>
-        <item>Bist Du schon mal fremdgegangen?</item>
-        <item>Hattest Du schon mal einen Dreier?</item>
-        <item>Findest Du eine der hier anwesenden Personen heiß?</item>
-        <item>Hattest Du schon mal Analsex?</item>
-        <item>Welche Intimfrisur trägst Du?</item>
-        <item>Wann hattest Du das letzte Mal Sex?</item>
-        <item>Welche Sexstellung gefällt Dir am besten?</item>
-        <item>Hattest Du schon mal Sex mit mehr als einer Person in einer Woche?</item>
-        <item>Hattest Du schon mal Sex im Freien? Wenn ja, wo?</item>
-        <item>Wie viele Leute hast Du schon geküsst?</item>
-        <item>Hast Du schon mal etwas geklaut?</item>
-        <item>Was war Dein peinlichstes Erlebnis in der Schule?</item>
-        <item>Hast Du heute schon gelästert?</item>
-        <item>Wärst Du lieber hässlich und beliebt oder hübsch und unbeliebt?</item>
-        <item>Mit welchem Promi würdest Du sofort ins Bett springen?</item>
-        <item>Was war Dein schlimmstes Date?</item>
-        <item>Würde es Dich reizen, mit einer Person Deines Geschlechts Sex zu haben?</item>
-        <item>Wann hattest Du Deinen letzten Filmriss?</item>
+        <item>Bist du schon mal fremdgegangen?</item>
+        <item>Hattest du schon mal einen Dreier?</item>
+        <item>Findest du eine der hier anwesenden Personen heiß?</item>
+        <item>Hattest du schon mal Analsex?</item>
+        <item>Welche Intimfrisur trägst du?</item>
+        <item>Welche Sexstellung gefällt dir am besten?</item>
+        <item>Hattest du schon mal Sex mit mehr als einer Person in einer Woche?</item>
+        <item>Hattest du schon mal Sex im Freien? Wenn ja, wo?</item>
+        <item>Was war dein peinlichstes Erlebnis in der Schule?</item>
+        <item>Hast du heute schon gelästert?</item>
+        <item>Wärst du lieber hässlich und beliebt oder hübsch und unbeliebt?</item>
+        <item>Mit welchem Promi würdest du sofort ins Bett springen?</item>
+        <item>Würde es dich reizen, mit einer Person deines Geschlechts Sex zu haben?</item>
+        <item>Wann hattest du deinen letzten Filmriss?</item>
         <item>Wer aus der Runde hat den schönsten Hintern?</item>
-        <item>Was ist das Dümmste, das Du je getan hast?</item>
+        <item>Was ist das Dümmste, das du je getan hast?</item>
         <item>Wäschst du dir immer die Hände, wenn du auf dem Klo warst?</item>
-        <item>Wer ist Deiner Meinung nach der heißeste Typ/ Mädchen auf deiner Schule?</item>
         <item>Wen in diesem Raum magst du am meisten?</item>
-        <item>Was findest Du an Dir besonders schön?</item>
+        <item>Was findest du an dir besonders schön?</item>
         <item>Hast du schon mal einen Liebesbrief an jemanden geschrieben? Wenn ja, an wen?</item>
         <item>Was würdest du gerne mal ausprobieren, traust dich aber nicht?</item>
-        <item>Was ist dein größtes (geheimes) Laster?</item>
+        <item>Was ist dein größtes geheimes Laster?</item>
         <item>Wen aus der Runde würdest du am liebsten in ein Schwein verzaubern?</item>
         <item>Wenn du illegal dein Geld verdienen würdest, womit würdest du es verdienen?</item>
         <item>Wenn du blind wärst, wer aus der Runde wäre dein Blindenhund?</item>
-        <item>Wenn du ab jetzt für den Rest des Abends nur noch 3 Worte benutzen dürftest um dich auszudrücken – welche wären es?</item>
-        <item>Wenn du Diktator wärst, welches Gesetz würdest du als erstes erlassen?</item>
-        <item>Was war das peinlichste Erlebnis in deiner Schulzeit / Studienzeit / Ausbildung / im letzten Jahr?</item>
-        <item>Was würdest du niemals tun – auch wenn du weißt, du hast nur noch 12 h zu leben?</item>
-        <item>Was würdest du gerne mal bei mir…machen, wenn du danach mein Gedächtnis löschen könntest?</item>
-        <item>Welche Straftat hast du schon begangen?</item>
+        <item>Wenn du ab jetzt für den Rest des Abends nur noch 3 Worte benutzen dürftest – welche wären es?</item>
+        <item>Wenn du Diktator wärst, welches Gesetz würdest du als Erstes erlassen?</item>
+        <item>Was würdest du niemals tun – auch wenn du weißt, du hast nur noch 12 Stunden zu leben?</item>
+        <item>Was würdest du gerne mal bei einer Person hier machen, wenn du danach ihr Gedächtnis löschen könntest?</item>
         <item>In wen warst du bis jetzt am heftigsten verknallt?</item>
         <item>Warst du schon einmal in einen der hier Anwesenden verliebt?</item>
         <item>Wenn du ein Vampir wärst, wen von uns würdest du jetzt beißen?</item>
-        <item>Was ist das Schlimmste was du je erlebt hast?</item>
-        <item>Was ist deine dunkelste Fantasie?</item>
-        <item>Was ist das Schönste, dass du je mit einem anderen Menschen erlebt hast?</item>
+        <item>Was ist das Schlimmste, was du je erlebt hast?</item>
+        <item>Was ist das Schönste, das du je mit einem anderen Menschen erlebt hast?</item>
         <item>Wen aus unserer Runde möchtest du am liebsten nackt sehen?</item>
-        <item>Hattest du schon mal einen erotischen Traum in dem jemand aus dieser Runde vorkam?</item>
+        <item>Hattest du schon mal einen erotischen Traum, in dem jemand aus dieser Runde vorkam?</item>
         <item>Wenn du dich im Intimbereich tätowieren würdest – was stünde dort?</item>
         <item>Was ist wichtiger in einer Beziehung – Sex oder Liebe?</item>
         <item>Woran denkst du, wenn du dich selbst befriedigst?</item>
-        <item>Hast du schon mal einen Porno angeschaut? Wenn ja, welcher ist dein Favorit?</item>
-        <item>Was würdest du machen, wenn du unsichtbar wärst?</item>
+        <item>Hast du schon mal einen Porno angeschaut? Wenn ja, welche Kategorie bevorzugst du?</item>
+        <item>Was würdest du machen, wenn du für einen Tag unsichtbar wärst?</item>
         <item>Hattest du schon mal Sex-Fantasien von jemandem in dieser Runde?</item>
-        <item>Wer aus dieser Runde hat den schönsten Arsch?</item>
-        <item>An welchem exotischen Ort würdest du gern einmal Sex haben?Warum?</item>
+        <item>An welchem exotischen Ort würdest du gern einmal Sex haben und warum?</item>
         <item>Hast du schon Nacktbilder von dir gemacht?</item>
         <item>Hast du schon Nacktbilder von dir verschickt?</item>
         <item>Was ist dein dunkelstes Geheimnis?</item>
 
+        <!-- Neue Party- & Lustige Wahrheiten -->
+        <item>Was war die dreisteste Lüge, mit der du jemals durchgekommen bist?</item>
+        <item>Welche Nachricht auf deinem Handy darf niemals jemand aus dieser Runde lesen?</item>
+        <item>Wer hier in der Runde würde eine Zombie-Apokalypse als Erster nicht überleben?</item>
+        <item>Was war das Peinlichste, das du je betrunken gemacht oder geschrieben hast?</item>
+        <item>Hast du schon mal so getan, als würdest du jemanden nicht sehen, um nicht grüßen zu müssen?</item>
+        <item>Was war dein letzter wirklich peinlicher Google-Suchbegriff?</item>
+        <item>Welche Person in dieser Runde hat deiner Meinung nach den schlimmsten Musikgeschmack?</item>
+        <item>Hast du schon mal heimlich im Handy deines Partners oder Schwarms geschnüffelt?</item>
+        <item>Was ist die seltsamste Angewohnheit, die du hast, wenn du alleine bist?</item>
+        <item>Wen aus dieser Runde würdest du als Letztes als Mitbewohner haben wollen?</item>
+        <item>Hast du schon mal ein Geschenk weiterverschenkt, ohne dass es jemand gemerkt hat?</item>
+        <item>Was war der teuerste Fehlkauf deines Lebens?</item>
+        <item>Hast du schon mal bei einer Party etwas kaputt gemacht und es jemand anderem in die Schuhe geschoben?</item>
+        <item>Was war die peinlichste Sprachnachricht, die du je an die falsche Person geschickt hast?</item>
+        <item>Welcher Person hier würdest du am ehesten dein größtes Geheimnis anvertrauen?</item>
+        <item>Hast du schon mal jemanden geghostet, obwohl er oder sie es nicht verdient hatte?</item>
+        <item>Was ist das Ekligste, das du jemals gegessen oder getrunken hast?</item>
+        <item>Über wen aus deinem Bekanntenkreis hast du zuletzt gelästert?</item>
+        <item>Hast du schon mal krankgemacht, nur weil du keinen Bock hattest?</item>
+        <item>Welche App auf deinem Handy würdest du am schnellsten verstecken, wenn man es kontrolliert?</item>
 
+        <!-- Neue Freche & Flirty Wahrheiten -->
+        <item>Wer aus dieser Runde küsst deiner Meinung nach am besten?</item>
+        <item>Mit wem aus der Runde würdest du am ehesten eine Nacht im Hotel teilen?</item>
+        <item>Was macht dich an einer Person sofort schwach?</item>
+        <item>Was ist dein absoluter Abturner beim Daten oder Knutschen?</item>
+        <item>Hast du schon mal jemanden geküsst, obwohl du eigentlich auf jemand anderen standest?</item>
+        <item>Welches Kompliment über deinen Körper hörst du am liebsten?</item>
+        <item>Hast du schon mal mit jemandem geflirtet, nur um etwas umsonst zu bekommen?</item>
+        <item>Welche Person hier hat die verführerischsten Augen?</item>
+        <item>Wärst du eher für eine romantische Nacht oder einen wilden One-Night-Stand zu haben?</item>
+        <item>Was war dein bisher romantischster oder heißester Kuss?</item>
+        <item>Hast du schon mal jemanden aus dieser Runde beim Umziehen oder fast nackt gesehen?</item>
+        <item>Wenn du heute Abend jemanden aus der Runde mit nach Hause nehmen müsstest – wen?</item>
+        <item>Auf welche Körperstelle schaust du beim anderen (oder eigenen) Geschlecht zuerst?</item>
+        <item>Hast du schon mal eine Affäre oder etwas Heimliches am Laufen gehabt?</item>
+        <item>Was war der offensichtlichste Flirtversuch, den du erst viel zu spät kapiert hast?</item>
+        <item>Würdest du eine offene Beziehung ausprobieren?</item>
+        <item>Mit wem aus der Runde hättest du am ehesten eine heimliche Romanze?</item>
+        <item>Was würdest du tun, wenn dein Schwarm dich jetzt sofort in ein anderes Zimmer zieht?</item>
+        <item>Hast du schon mal jemanden geküsst, dessen Namen du danach nicht mehr wusstest?</item>
+        <item>Welcher Kleidungsstil macht dich bei anderen sofort an?</item>
+
+        <!-- Neue Pikante, Versaute & 18+ Wahrheiten -->
+        <item>Was war der verrückteste oder riskanteste Ort, an dem du je Sex hattest?</item>
+        <item>Wurdest du schon mal beim Sex oder bei der Selbstbefriedigung erwischt? Von wem?</item>
+        <item>Stehst du im Bett eher darauf, dominant zu sein oder dich dominieren zu lassen?</item>
+        <item>Welches Sexspielzeug besitzt du – oder würdest du gerne mal ausprobieren?</item>
+        <item>Hast du schon mal einen Orgasmus vorgetäuscht?</item>
+        <item>Wie oft befriedigst du dich durchschnittlich in der Woche selbst?</item>
+        <item>Was war dein kürzestes und was dein längstes Sex-Erlebnis?</item>
+        <item>Hast du schon mal Sexting betrieben oder richtig schmutzige Sprachnachrichten verschickt?</item>
+        <item>Was ist dein größter Kink oder Fetisch, den fast niemand kennt?</item>
+        <item>Hattest du schon mal Sex mit jemandem, den du erst am selben Abend kennengelernt hast?</item>
+        <item>Hast du schon mal beim Sex an jemand anderen gedacht?</item>
+        <item>Stehst du auf Dirty Talk im Bett – und was hörst du dabei am liebsten?</item>
+        <item>Hattest du schon mal Sex, während andere Leute im selben Raum oder direkt nebenan waren?</item>
+        <item>Welche Unterwäsche trägst du gerade genau jetzt?</item>
+        <item>Bist du schon mal ohne Unterwäsche aus dem Haus gegangen?</item>
+        <item>Was war die peinlichste Panne, die dir je im Bett passiert ist?</item>
+        <item>Magst du es im Bett lieber zärtlich und langsam oder hart und wild?</item>
+        <item>Hast du schon mal mit jemandem geschlafen, den du im Nachhinein bereust?</item>
+        <item>Hast du schon mal Fesselspiele, Handschellen oder Augenbinden ausprobiert?</item>
+        <item>Was ist deine empfindlichste erogene Zone außerhalb des Intimbereichs?</item>
+        <item>Wärst du bereit, dich beim Sex filmen zu lassen – oder hast du es schon getan?</item>
+        <item>Hattest du schon mal eine Freundschaft Plus? Wie ist sie ausgegangen?</item>
+        <item>Was war der größte Altersunterschied bei einem deiner Sexpartner?</item>
+        <item>Welches Geräusch oder welcher Satz bringt dich im Bett sofort in Stimmung?</item>
+        <item>Hattest du schon mal Sex im Auto, im Zug oder auf einer öffentlichen Toilette?</item>
+        <item>Wie viele Sexpartner hattest du bisher – und bist du ehrlich zufrieden mit der Zahl?</item>
+        <item>Gibt es eine Sexstellung, die völlig überbewertet ist? Welche?</item>
+        <item>Wann hast du dich das letzte Mal selbst befriedigt?</item>
+        <item>Was ist das Versauteste, das du je in einem Club oder auf einer Party gemacht hast?</item>
+        <item>Wenn du einen Wunsch für die perfekte heiße Nacht frei hättest – wie würde sie ablaufen?</item>
+
+        <!-- Welle 2: Party, Lustig & Peinlich (+36) -->
+        <item>Was ist das Absurdeste, wofür du jemals geweint hast?</item>
+        <item>Hast du schon mal jemanden auf einer Party verwechselt und ewig falsch angesprochen?</item>
+        <item>Welche Peinlichkeit aus deiner Jugend verfolgt dich heute noch beim Einschlafen?</item>
+        <item>Hast du schon mal ein Gespräch belauscht und etwas gehört, das du lieber nicht gewusst hättest?</item>
+        <item>Welcher Promi nervt dich so sehr, dass du sofort wegschaltest?</item>
+        <item>Hast du schon mal Essen vom Boden aufgehoben und gegessen, obwohl es länger als 5 Sekunden lag?</item>
+        <item>Was ist deine peinlichste Spotify- oder YouTube-Playlist?</item>
+        <item>Hast du schon mal so getan, als würdest du ein Buch oder einen Film kennen, nur um schlau zu wirken?</item>
+        <item>Welche Ausrede benutzt du am häufigsten, um Verabredungen abzusagen?</item>
+        <item>Hast du schon mal in einen Pool oder ins Meer gepinkelt?</item>
+        <item>Welcher Person in diesem Raum würdest du am ehesten dein Auto leihen – und wem auf keinen Fall?</item>
+        <item>Was war dein größter Mode-Fehltritt aller Zeiten?</item>
+        <item>Hast du schon mal über deinen eigenen Witz am lautesten gelacht, obwohl niemand sonst gelacht hat?</item>
+        <item>Was war die längste Zeit, die du nicht geduscht hast?</item>
+        <item>Hast du schon mal heimlich etwas von jemandem aus der Familie oder WG aufgegessen und es abgestritten?</item>
+        <item>Welche Lüge hast du deinen Eltern aufgetischt, die sie bis heute glauben?</item>
+        <item>Hast du schon mal bei einem Spiel geschummelt, nur um unbedingt zu gewinnen?</item>
+        <item>Was ist der merkwürdigste Traum, an den du dich noch erinnern kannst?</item>
+        <item>Wer hier in der Runde würde als Erster im Gefängnis landen – und wofür?</item>
+        <item>Hast du schon mal eine Nachricht an jemanden geschickt, über den du gerade lästern wolltest?</item>
+        <item>Was war der peinlichste Moment, in dem du gestolpert oder hingefallen bist?</item>
+        <item>Hast du schon mal heimlich einen Ex-Partner oder Schwarm mit einem Zweitaccount gestalkt?</item>
+        <item>Welches Talent hättest du gerne, bist aber völlig unbegabt darin?</item>
+        <item>Hast du schon mal aus Versehen jemandem Geld geschuldet und gehofft, dass er es vergisst?</item>
+        <item>Welche Sache an dir finden andere total normal, aber du selbst irgendwie peinlich?</item>
+        <item>Hast du schon mal auf einer Feier einfach so getan, als wärst du viel nüchterner oder betrunkener als du warst?</item>
+        <item>Was war das Verrückteste, das du jemals im Urlaub gemacht hast?</item>
+        <item>Welche schlechte Angewohnheit willst du schon seit Jahren loswerden?</item>
+        <item>Hast du schon mal im Kino oder bei einem Date laut geschnarcht oder bist eingeschlafen?</item>
+        <item>Wenn dein Leben eine Serie wäre – wie würde die aktuelle Staffel heißen?</item>
+        <item>Hast du schon mal etwas kaputt gemacht im Laden und bist einfach schnell weggegangen?</item>
+        <item>Wer aus der Runde wäre der schlechteste Geheimagent und würde sofort auffliegen?</item>
+        <item>Was ist das Dümmste, wofür du jemals viel Geld ausgegeben hast?</item>
+        <item>Hast du schon mal eine Sprachnachricht abgehört und dich für deine eigene Stimme geschämt?</item>
+        <item>Welcher Spitzname aus deiner Vergangenheit darf hier niemals wieder verwendet werden?</item>
+        <item>Wenn du einen peinlichen Moment aus deinem Leben komplett löschen könntest – welcher wäre es?</item>
+
+        <!-- Welle 2: Frech & Flirty (+35) -->
+        <item>Wen aus der Runde würdest du als Erstes küssen, wenn alle Lichter ausgehen?</item>
+        <item>Was ist der attraktivste Charakterzug, den jemand haben kann?</item>
+        <item>Hast du schon mal jemanden nur wegen seines Aussehens gedatet, obwohl der Charakter schrecklich war?</item>
+        <item>Welche Person in diesem Raum hat das charmanteste Lächeln?</item>
+        <item>Was war der beste Anmachspruch, der bei dir tatsächlich funktioniert hat?</item>
+        <item>Hast du schon mal jemanden aus dieser Runde beim Flirten beobachtet und fandest es extrem lustig?</item>
+        <item>Würdest du eher jemanden aus deinem Freundeskreis daten oder eine völlig fremde Person?</item>
+        <item>Welcher Duft oder welches Parfüm macht dich sofort schwach?</item>
+        <item>Hast du schon mal jemandem falsche Hoffnungen gemacht?</item>
+        <item>Was ist dein größtes Geheimnis, wenn es ums Flirten geht?</item>
+        <item>Wenn du für einen Abend mit einer Person hier tauschen könntest – mit wem und warum?</item>
+        <item>Hast du schon mal auf einer Party heimlich mit jemandem rumgemacht, von dem es niemand weiß?</item>
+        <item>Welche Körperstelle findest du bei dir selbst am attraktivsten?</item>
+        <item>Was ist für dich ein sofortiges No-Go beim ersten Date?</item>
+        <item>Hast du schon mal jemandem nach einem Kuss sofort bereut, ihn geküsst zu haben?</item>
+        <item>Mit welcher Person aus dieser Runde hättest du garantiert das lustigste Date?</item>
+        <item>Hast du schon mal jemanden auf einer Dating-App gematcht, den du aus dem echten Leben kanntest?</item>
+        <item>Was war der spontanste romantische Moment deines Lebens?</item>
+        <item>Würdest du deinem Schwarm zuerst schreiben oder wartest du lieber ab?</item>
+        <item>Welche Eigenschaft an jemandem aus dieser Runde findest du heimlich richtig anziehend?</item>
+        <item>Hast du schon mal in der Öffentlichkeit so intensiv geknutscht, dass andere geschaut haben?</item>
+        <item>Was wäre für dich das perfekte Date – ganz ohne Budgetgrenze?</item>
+        <item>Hast du schon mal einen Korb bekommen, der dich richtig getroffen hat?</item>
+        <item>Wie schnell verliebst du dich normalerweise – auf den ersten Blick oder erst nach Monaten?</item>
+        <item>Welche Person hier wäre deiner Meinung nach der beste Partner oder die beste Partnerin?</item>
+        <item>Hast du schon mal mit zwei Leuten gleichzeitig geflirtet oder gedatet?</item>
+        <item>Was ist das Romantischste, das jemals jemand für dich getan hat?</item>
+        <item>Gibt es jemanden aus deiner Vergangenheit, den du sofort wieder küssen würdest?</item>
+        <item>Was war dein längster und intensivster Kuss?</item>
+        <item>Würdest du eine Fernbeziehung führen, wenn die Person wirklich perfekt wäre?</item>
+        <item>Hast du schon mal ein Date vorzeitig abgebrochen – und mit welcher Ausrede?</item>
+        <item>Welche kleine Geste bringt dich beim Daten sofort zum Schmelzen?</item>
+        <item>Wenn du eine Person aus dieser Runde verkuppeln müsstest – wen mit wem?</item>
+        <item>Hast du schon mal im Urlaub eine heiße Urlaubsliebe gehabt?</item>
+        <item>Was ist für dich wichtiger beim ersten Eindruck: Augen, Stimme oder Humor?</item>
+
+        <!-- Welle 2: Pikant, Versaut & 18+ (+36) -->
+        <item>Was ist das Versauteste, das dir jemals jemand ins Ohr geflüstert hat?</item>
+        <item>Hast du schon mal bei einer Party oder im Club auf der Toilette rumgemacht oder mehr gehabt?</item>
+        <item>Welche Stelle an deinem Körper wird im Bett viel zu selten geküsst oder berührt?</item>
+        <item>Hattest du schon mal Sex mit jemandem, dessen Namen du nicht mal richtig kanntest?</item>
+        <item>Was ist eine Sache im Bett, die du früher peinlich fandest, aber heute richtig gut findest?</item>
+        <item>Hast du schon mal beim Sex gelacht – und warum?</item>
+        <item>Wie stehst du zu Quickies am Morgen oder zwischendurch?</item>
+        <item>Hast du schon mal jemanden im Bett gebissen, gekratzt oder fest an den Haaren gezogen?</item>
+        <item>Was war der ungewöhnlichste Gegenstand, den du jemals beim Sex oder Vorspiel benutzt hast?</item>
+        <item>Hattest du schon mal Sex bei laufendem Film oder laufender Musik – und was lief dabei?</item>
+        <item>Was würdest du im Bett definitiv niemals ausprobieren?</item>
+        <item>Hast du schon mal ein erotisches Rollenspiel ausprobiert? Als was?</item>
+        <item>Wann hattest du den besten Sex deines Lebens – und was hat ihn so gut gemacht?</item>
+        <item>Hast du schon mal morgens neben jemandem aufgewacht und kurz überlegt, wie du heimlich verschwindest?</item>
+        <item>Stehst du darauf, beim Sex Augenkontakt zu halten oder lieber im Dunkeln?</item>
+        <item>Hast du schon mal jemanden oral befriedigt, obwohl du eigentlich gar keine Lust hattest?</item>
+        <item>Wie wichtig ist dir das Vorspiel – und wie lange sollte es idealerweise dauern?</item>
+        <item>Hattest du schon mal Sex im Wasser (Pool, Meer, Dusche oder Badewanne)?</item>
+        <item>Hast du schon mal heimlich pornografische Geschichten gelesen oder erotische Hörbücher gehört?</item>
+        <item>Welche Fantasie hast du dir bis heute noch nicht erfüllt, willst sie aber unbedingt mal testen?</item>
+        <item>Hattest du schon mal Sex mit einem Ex-Partner nach der Trennung?</item>
+        <item>Bist du im Bett eher laut oder versuchst du immer leise zu bleiben?</item>
+        <item>Hast du schon mal Dessous oder besondere Unterwäsche extra für jemanden gekauft?</item>
+        <item>Was ist das Peinlichste, das jemals während des Vorspiels passiert ist?</item>
+        <item>Hast du schon mal jemanden aus deinem engeren Umfeld im Traum verführt?</item>
+        <item>Stehst du auf Knutschflecken – oder hasst du sie?</item>
+        <item>Wie oft hintereinander hattest du schon Sex in einer einzigen Nacht?</item>
+        <item>Hast du schon mal an einem Ort geschlafen, an dem theoretisch jederzeit jemand hätte reinkommen können?</item>
+        <item>Was ist für dich der größte Lustkiller im Bett?</item>
+        <item>Hast du schon mal Telefonsex oder Video-Sex gehabt?</item>
+        <item>Würdest du bei einem Strip-Poker-Abend mit dieser Runde mitspielen?</item>
+        <item>Welches Körperteil findest du im Bett am aufregendsten?</item>
+        <item>Hast du schon mal einen Lapdance gegeben oder bekommen?</item>
+        <item>Magst du es lieber, wenn dein Partner die Führung übernimmt oder du selbst das Tempo bestimmst?</item>
+        <item>Was war die spontanste Nummer deines Lebens?</item>
+        <item>Wenn du eine geheime Regel für guten Sex aufstellen müsstest – welche wäre es?</item>
     </string-array>
 
-    <string-array name="pflichten" >
-        <item>Küsse eine andersgeschlechtliche Person auf die Wange/den Mund!</item>
+    <string-array name="pflichten">
+        <!-- Bestehende Pflichten (bereinigt) -->
+        <item>Küsse eine andersgeschlechtliche Person auf die Wange oder den Mund!</item>
         <item>Zeige der Gruppe ein wirklich peinliches Foto von dir!</item>
-        <item>Imitiere ein Tier!</item>
+        <item>Imitiere ein Tier deiner Wahl für 20 Sekunden!</item>
         <item>Versuche deine Beine hinter den Kopf zu bekommen!</item>
-        <item>Umarme dein gegenüber!</item>
-        <item>Tausche das T-Shirt mit der Person rechts/links von dir!</item>
-        <item>Aus dem Fenster schreien “Ich heiße (Name) und bin ein Esel”!</item>
+        <item>Umarme dein Gegenüber für mindestens 10 Sekunden!</item>
+        <item>Tausche das T-Shirt mit der Person rechts oder links von dir!</item>
+        <item>Schreie aus dem Fenster: „Ich heiße [Name] und bin ein Esel!“</item>
         <item>Lass dich zehn Sekunden lang durchkitzeln!</item>
         <item>Füttere die Person rechts neben dir mit etwas Leckerem!</item>
         <item>Trinke ein großes Glas eines Getränks auf Ex!</item>
-        <item>Mache fünf Liegestütze!</item>
-        <item>Verbringe eine Runde mit den Füßen nach oben, Kopf nach unten!</item>
-        <item>Nimm einen Zeh in den Mund - egal von wem!</item>
-        <item>Mache zehn Liegestützen!</item>
-        <item>Erzähle der Person gegenüber, wie toll er/sie ist!</item>
+        <item>Mache zehn Liegestütze!</item>
+        <item>Verbringe eine Runde mit den Füßen nach oben und dem Kopf nach unten!</item>
+        <item>Nimm einen Zeh in den Mund – egal von wem!</item>
+        <item>Erzähle der Person gegenüber, was du richtig toll an ihr findest!</item>
         <item>Nenne eine Sache über dich, wegen der du schon Komplimente bekommen hast!</item>
-        <item>Iss etwas und tue so, als wäre es das leckerste, was du je gegessen hast!</item>
-        <item>Mache die lustigste Grimasse, die dir einfällt!</item>
-        <item>Finde heraus, wessen Haare am besten riechen!</item>
-        <item>Küsse die andersgeschlechtliche Person, die als erstes rechts von dir kommt!</item>
-        <item>Benimm dich zwei Minuten wie ein Huhn!</item>
+        <item>Iss etwas und tue so, als wäre es das Leckerste, was du je gegessen hast!</item>
+        <item>Mache die lustigste Grimasse, die dir einfällt, und halte sie 10 Sekunden!</item>
+        <item>Finde heraus, wessen Haare in dieser Runde am besten riechen!</item>
+        <item>Küsse die Person, die als Nächstes rechts von dir sitzt, auf die Wange!</item>
+        <item>Benimm dich zwei Minuten lang wie ein Huhn!</item>
         <item>Mach eine Person deiner Wahl aus der Gruppe nach!</item>
-        <item>Der Spieler rechts von dir darf dir ein Gebräu aus allen möglichen Zutaten mischen und du musst es trinken!</item>
-        <item>Fluch zehn Sekunden lang, was das Zeug hält!</item>
+        <item>Der Spieler rechts von dir darf dir ein Getränk mischen und du musst einen großen Schluck trinken!</item>
+        <item>Fluche zehn Sekunden lang, was das Zeug hält!</item>
         <item>Riech an den Achselhöhlen jeder Person im Raum!</item>
         <item>Versuche, für 10 Sekunden zu breakdancen!</item>
-        <item>Die Gruppe darf sich ein Lied aussuchen, du musst dazu tanzen!</item>
-        <item>Singe mindestens 1 Strophe eines dir bekannten Liedes!</item>
-        <item>Flirte mit einem Gegenstand!</item>
-        <item>Versuche wie Nicki Minaj (oder ein anderer Rapper) zu rappen!</item>
-        <item>Rede 3 Runden mit einem Akzent!</item>
+        <item>Die Gruppe darf sich ein Lied aussuchen – du musst 30 Sekunden dazu tanzen!</item>
+        <item>Singe mindestens eine Strophe eines dir bekannten Liedes laut vor!</item>
+        <item>Flirte 20 Sekunden lang leidenschaftlich mit einem Gegenstand!</item>
+        <item>Versuche wie ein bekannter Rapper einen kurzen Freestyle zu rappen!</item>
+        <item>Rede die nächsten 3 Runden mit einem Akzent deiner Wahl!</item>
         <item>Spiele eine Szene aus deinem Lieblingsfilm nach!</item>
-        <item>Führe eine Unterhaltung mit einem Stuhl und tu so, als ob er antworten würde!</item>
-        <item>Flirte einen Mitspieler an, so als wäre er/sie der heißeste Typ/Mädel, den du je gesehen hast. Gib alles!</item>
-        <item>Erzähle der Person direkt gegenüber, was toll an ihm/ihr ist!</item>
-        <item>Tu so, als würdest du dich gerade bei "Germanys Next Top Model" bewerben und den Laufsteg vor Heidi und Co. hoch und runter laufen!</item>
-        <item>Tu so als wärst du der absolute Kussexperte und zeig deinen Mitspielern wie ein perfekter Zungenkuss aussieht, jedem einzeln!</item>
-        <item>Mach jemanden aus der Runde pantomimisch nach, die anderen müssen erraten, wer es ist!</item>
-        <item>Lass dir die Augen verbinden und erkenne einen Mitspieler am Geruch!</item>
-        <item>Zieh allen die Socken aus und Stopf sie in deine Hose / und oder deinen BH!</item>
-        <item>Benimm dich wie eine Nutte oder ein Stricher und versuch jemanden dazu zu bringen, dich zu kaufen!</item>
-        <item>Füttere eine Person deiner Wahl mit Sprühsahne!</item>
-        <item>Überzeuge jemanden davon, dich als Sklaven zu kaufen – indem du ihm Dienste anbietest, die du aber auch einhalten musst!</item>
-        <item>Leck einen Gegenstand deiner Wahl ab!</item>
-        <item>Mache mir eine (versaute / witzige / romantische) Liebeserklärung!</item>
-        <item>Mache einer Person deiner Wahl aus der Runde einen Heiratsantrag!</item>
-        <item>Frau: zieh dir den BH aus und bring ihn mir!/Mann: zieh dir deine Boxershorts aus und gib sie mir!</item>
-        <item>Flüster einer Person deiner Wahl versaute Sachen ins Ohr und versuch sie anzuturnen!</item>
-        <item>Gib eine Erotik-Kontaktanzeige auf!</item>
-        <item>Setze dich einer Person deiner Wahl auf den Schoß – oder setze sie auf deinen Schoß und spiele einen Orgasmus vor!</item>
-        <item>Bestimme einen Mitspieler, der dir einen Zungenkuss gibt!</item>
-        <item>Küsse eine Person gleichen Geschlechts so gut du kannst!</item>
-        <item>Greife einer Person deiner Wahl in die Hose!</item>
-        <item>Strippe für mich so gut du kannst!</item>
-        <item>Öffne mit deinen Lippen und Zähnen die Hose eines Mitspielers deiner Wahl!</item>
-        <item>Erzähle eine versaute Geschichte und benutze möglichst viele schmutzige Wörter!</item>
-        <item>Demonstriere mit einem Mitspieler deine Lieblingssexstellung und kommentiere alles!</item>
-        <item>Führ mit einer Banane oder Gartengurke den perfekten Blowjob vor!</item>
-        <item>Zieh einem Mitspieler deiner Wahl möglichst verführerisch und erotisch das T-Shirt aus und küsse ihn /sie vom Bauchnabel bis zum Hosenbund!</item>
-        <item>Mache ein erotisches Foto von einem Mitspieler deiner Wahl!</item>
-        <item>Versuch eine Person deiner Wahl zu verführen und gehe dabei soweit du willst…!</item>
-        <item>Zeige deinen Bauch/dein Sixpack!</item>
-        <item>Lecke den Boden ab!</item>
-        <item>Mache 5 Liegestützen!</item>
-        <item>Mache die lustigste Grimasse, die dir einfällt!</item>
-        <item>Mache Furzgeräusche!</item>
-        <item>Frau:Ruf einen Freund an und sage, du seist schwanger!/Mann:Ruf einen Freund an und sage, du hättest letzte Nacht Sex gehabt und das Kondom vergessen!</item>
-        <item>Mache einen Telefonprank mit einem der Wörter: Fidget Spinner,Katzenfutter oder Dildo!</item>
-        <item>Ziehe für 1 Runde dein Oberteil aus! Frauen auch den BH!</item>
-        <item>Der Mitspieler rechts von dir öffnet dir alle Knöpfe und Reißverschlüsse!</item>
-        <item>Renne in Unterhose durchs Haus und schreie "Ich fühle mich frei"!</item>
-        <item>Jemand darf etwas auf deinem Twitter/Facebook/Instagram/etc. -profil posten!</item>
-        <item>Bei den Nachbarn klingeln, und wenn jemand aufmacht, sagen: "Tut mir Leid, es war nur ein Klingelstreich - Sie können wieder reingehen."!</item>
-        <item>Mach dich im Spiegel selbst an!</item>
-        <item>Frau:Tu so als würdest du einem Jungen einen blasen!/Mann:Tu so als würdest du eine Frau oral befriedigen!</item>
-        <item>Tu so, als hättest du einen Orgasmus!</item>
-        <item>Tu so als würdest du in einer Selbsthilfegruppe für Sexsüchtige sein!</item>
-        <item>Sing während du Liegestütze machst laut alle meine Entchen!</item>
-        <item>Der Spieler rechts von dir darf sich einen Spitznamen für dich ausdenken(egal welchen) und muss dich dann immer so nennen!</item>
-        <item>Mann:Küsse alle anwesenden Mädchen auf den Mund!/Frau:Küsse alle anwesenden Jungen auf den Mund!</item>
-        <item>Du bekommst von jedem Mitspieler einen Klapser auf den Arsch!</item>
-        <item>Trinke ein alkoholisches Getränk auf ex!</item>
-        <item>Haue jedem Mitspieler einmal auf den Arsch!</item>
-        <item>Flirte jemanden aus der Runde mit deinen besten Sprüchen an!</item>
-        <item>Sag einen Zungenbrecher so schnell und so richtig du kannst auf!</item>
+        <item>Führe eine Unterhaltung mit einem Stuhl und tu so, als würde er antworten!</item>
+        <item>Flirte einen Mitspieler an, als wäre er oder sie die heißeste Person, die du je gesehen hast!</item>
+        <item>Tu so, als wärst du auf dem Laufsteg von „Germany\'s Next Topmodel“ und stolziere durch den Raum!</item>
+        <item>Mach jemanden aus der Runde pantomimisch nach – die anderen müssen erraten, wer es ist!</item>
+        <item>Lass dir die Augen verbinden und erkenne einen Mitspieler nur am Geruch!</item>
+        <item>Zieh allen die Socken aus und stopfe sie dir eine Runde lang ins Oberteil!</item>
+        <item>Füttere eine Person deiner Wahl möglichst verführerisch mit etwas Essbarem!</item>
+        <item>Lecke einen Gegenstand deiner Wahl ab!</item>
+        <item>Mache jemandem aus der Runde eine übertrieben dramatische Liebeserklärung!</item>
+        <item>Mache einer Person deiner Wahl aus der Runde auf Knien einen Heiratsantrag!</item>
+        <item>Flüstere einer Person deiner Wahl etwas Versautes ins Ohr und versuche sie anzuturnen!</item>
+        <item>Erfinde laut eine übertriebene Erotik-Kontaktanzeige für dich selbst!</item>
+        <item>Setze dich einer Person deiner Wahl für eine Runde auf den Schoß!</item>
+        <item>Bestimme einen Mitspieler, der dir einen Kuss gibt!</item>
+        <item>Küsse eine Person gleichen Geschlechts auf die Wange oder den Mund!</item>
+        <item>Tanze für die Runde 15 Sekunden lang so verführerisch wie möglich!</item>
+        <item>Erzähle eine versaute Kurzgeschichte und benutze dabei möglichst viele schmutzige Wörter!</item>
+        <item>Erkläre pantomimisch deine Lieblingssexstellung, bis jemand sie errät!</item>
+        <item>Zeige der Runde deinen Bauch oder dein Sixpack!</item>
+        <item>Mache fünf Sekunden lang überzeugende Furzgeräusche!</item>
+        <item>Rufe jemanden an und halte 20 Sekunden lang ein ernsthaftes Gespräch über ein absurdes Thema!</item>
+        <item>Ziehe ein Kleidungsstück deiner Wahl aus und spiele eine Runde ohne es weiter!</item>
+        <item>Renne in Socken oder Unterhose einmal durch den Flur und rufe „Ich fühle mich frei!“</item>
+        <item>Lass die Person links von dir eine lustige Nachricht (ohne Schaden) in deiner Story oder Status vorschlagen!</item>
+        <item>Mach dich 20 Sekunden lang selbst im Spiegel oder in der Selfie-Kamera an!</item>
+        <item>Tu 10 Sekunden lang überzeugend so, als hättest du gerade einen Orgasmus!</item>
+        <item>Tu so, als wärst du in einer Selbsthilfegruppe für Sexsüchtige und stelle dich vor!</item>
+        <item>Singe „Alle meine Entchen“, während du Liegestütze machst!</item>
+        <item>Der Spieler rechts von dir darf sich für den Rest des Abends einen Spitznamen für dich ausdenken!</item>
+        <item>Du bekommst von einer Person deiner Wahl einen Klapser auf den Hintern!</item>
+        <item>Trinke einen Shot oder ein Getränk deiner Wahl auf Ex!</item>
+        <item>Flirte jemanden aus der Runde mit deinen drei schlechtesten Anmachsprüchen an!</item>
+        <item>Sage einen Zungenbrecher dreimal hintereinander schnell und fehlerfrei auf!</item>
+
+        <!-- Neue Party- & Lustige Pflichten -->
+        <item>Lies die letzten 3 gesendeten Nachrichten aus deinem obersten Chat laut vor!</item>
+        <item>Zeige die letzten 3 Fotos in deiner Handy-Galerie (ohne zu mogeln)!</item>
+        <item>Sprich die nächsten 2 Runden nur noch in der dritten Person über dich selbst!</item>
+        <item>Tausche für die nächsten 3 Runden die Schuhe oder Socken mit deinem Gegenüber!</item>
+        <item>Lass dir von der Person links von dir eine neue Frisur stylen und behalte sie 2 Runden!</item>
+        <item>Halte eine 30-sekündige Rede darüber, warum du der perfekte Bundeskanzler wärst!</item>
+        <item>Mach 15 Kniebeugen und zähle sie laut mit extrem tiefer Stimme mit!</item>
+        <item>Stell dich in die Mitte und mache deinen besten (oder schlechtesten) TikTok-Tanz!</item>
+        <item>Schick deiner besten Freundin oder deinem besten Freund ein zufälliges Emoji ohne Erklärung!</item>
+        <item>Sprich bis zu deinem nächsten Zug, ohne deine Zähne zu zeigen!</item>
+        <item>Lass die Gruppe ein beliebiges Wort bestimmen – du musst es in den nächsten 3 Runden in jeden Satz einbauen!</item>
+        <item>Balanciere einen Gegenstand 20 Sekunden lang auf deinem Kopf!</item>
+        <item>Mache ein extrem unvorteilhaftes Selfie von dir und zeige es der gesamten Runde!</item>
+        <item>Spiele 20 Sekunden lang Luftgitarre zu einem gedachten Rock-Solo – mit voller Mimik!</item>
+        <item>Versuche 30 Sekunden lang nicht zu lachen, während alle anderen dich zum Lachen bringen!</item>
+        <item>Erzähle einen richtig schlechten Witz – wenn niemand lacht, trinke einen Schluck!</item>
+        <item>Lass die Person rechts von dir einen Kontakt auswählen, dem du „Wir müssen reden…“ schreibst (danach direkt auflösen)!</item>
+        <item>Verhalte dich die nächsten 2 Runden wie ein übertrieben vornehmer Butler!</item>
+        <item>Mach ein ernsthaftes Produkt-Werbevideo (live) für die Flasche in der Mitte!</item>
+        <item>Singe den Refrain deines aktuellen Ohrwurms im Opern-Stil!</item>
+
+        <!-- Neue Freche & Flirty Pflichten -->
+        <item>Gib der Person, die du in der Runde am attraktivsten findest, einen Kuss auf die Wange oder den Hals!</item>
+        <item>Massiere der Person links von dir 30 Sekunden lang intensiv die Schultern und den Nacken!</item>
+        <item>Schau deinem Gegenüber 20 Sekunden lang tief in die Augen, ohne zu lachen oder wegzusehen!</item>
+        <item>Gib jeder Person in der Runde ein kurzes, ehrlich gemeintes Kompliment!</item>
+        <item>Flüstere der Person rechts von dir dein schmutzigstes Kompliment ins Ohr!</item>
+        <item>Lass dich von einem Mitspieler deiner Wahl 20 Sekunden lang im Arm halten!</item>
+        <item>Küsse das Handgelenk oder die Hand einer Person deiner Wahl so romantisch wie möglich!</item>
+        <item>Mache der Person links von dir eine ernst gemeinte, flirty Sprachnachricht auf ihrem Handy!</item>
+        <item>Tanze 20 Sekunden lang ganz eng mit einer Person deiner Wahl (auch ohne Musik)!</item>
+        <item>Lass dir die Augen verbinden – eine Person aus der Runde küsst dich auf die Wange und du musst erraten, wer es war!</item>
+        <item>Setze dich ganz nah neben die Person, die du am besten riechst, und sag ihr warum!</item>
+        <item>Küsse die Person deiner Wahl auf die Stirn, die Nasenspitze und die Wange!</item>
+        <item>Berühre mit deinen Fingerspitzen sanft den Nacken einer Person deiner Wahl für 10 Sekunden!</item>
+        <item>Bewerte die Flirt-Skills von drei Personen aus der Runde ehrlich von 1 bis 10!</item>
+        <item>Verführe eine Person aus der Runde nur mit Blicken – 15 Sekunden lang ohne ein Wort!</item>
+        <item>Umarme eine Person deiner Wahl von hinten und flüstere ihr etwas Nettes ins Ohr!</item>
+        <item>Hauche der Person rechts von dir ganz sanft an den Hals!</item>
+        <item>Gib der Person gegenüber einen Kuss auf die Lippen – oder trinke stattdessen zwei große Schlucke!</item>
+        <item>Erzähle der Runde laut, welche Person hier den besten Kuss-Vibe hat!</item>
+        <item>Halte für die nächsten 2 Runden Händchen mit der Person links von dir!</item>
+
+        <!-- Neue Pikante, Versaute & 18+ Pflichten -->
+        <item>Gib einer Person deiner Wahl einen leidenschaftlichen Kuss auf den Hals!</item>
+        <item>Ziehe zwei Kleidungsstücke deiner Wahl aus (Schuhe und Socken zählen nicht)!</item>
+        <item>Lass eine Person deiner Wahl mit einem Eiswürfel oder kalten Finger über deinen Nacken und dein Schlüsselbein fahren!</item>
+        <item>Mache einen 15-sekündigen Lapdance auf dem Schoß einer Person deiner Wahl!</item>
+        <item>Lass dir von einer Person deiner Wahl einen Knutschfleck an einer sichtbaren oder versteckten Stelle verpassen!</item>
+        <item>Lecke etwas Salz, Zucker oder einen Tropfen Drink vom Hals oder Handgelenk einer Person deiner Wahl!</item>
+        <item>Stöhne den Namen der Person rechts von dir so überzeugend wie möglich!</item>
+        <item>Beschreibe in 30 Sekunden so detailliert und heiß wie möglich dein perfektes Vorspiel!</item>
+        <item>Lass dir von der Person gegenüber mit den Zähnen ein Kleidungsstück (z. B. Socken, Ärmel oder Gürtel) lockern oder ausziehen!</item>
+        <item>Zieh dein T-Shirt oder Top bis zur nächsten Runde aus – oder mach stattdessen einen heißen 15-Sekunden-Strip-Tease!</item>
+        <item>Küsse eine Person deiner Wahl genau dort, wo sie es sich wünscht (sofern beide einverstanden sind)!</item>
+        <item>Lass eine Person deiner Wahl deine Unterwäsche-Farbe erraten – liegt sie richtig, musst du ein Kleidungsstück ausziehen!</item>
+        <item>Spiele 20 Sekunden lang so, als würdest du eine extrem heiße Telefonsex-Hotline betreiben!</item>
+        <item>Streichele langsam den Oberschenkel einer Person deiner Wahl für 15 Sekunden!</item>
+        <item>Flüstere einer Person deiner Wahl ins Ohr, was du heute Nacht am liebsten mit ihr anstellen würdest!</item>
+        <item>Lass dich von einem Mitspieler deiner Wahl für 15 Sekunden an der Taille packen und an sich ziehen!</item>
+        <item>Gib einer Person deiner Wahl einen kräftigen Klaps auf den Po – und kassiere danach einen zurück!</item>
+        <item>Küsse den Bauch oder das Schlüsselbein einer Person deiner Wahl!</item>
+        <item>Nimm ein Stück Obst, Eis oder einen Strohhalm und zeige so verführerisch wie möglich, was du mit deiner Zunge kannst!</item>
+        <item>Tausche für die nächsten 2 Runden die Hose oder das Oberteil mit einer Person deiner Wahl!</item>
+        <item>Setze dich verkehrt herum auf den Schoß einer Person deiner Wahl und bleibe dort für eine ganze Runde!</item>
+        <item>Lass eine Person deiner Wahl mit verbundenen Augen ertasten, welches Körperteil (Arm, Schulter, Bauch, Wange) sie berührt!</item>
+        <item>Mach ein richtig versautes Geräusch, jedes Mal wenn jemand in den nächsten 2 Runden deinen Namen sagt!</item>
+        <item>Beichte laut deine versauteste Fantasie in mindestens drei Sätzen!</item>
+        <item>Küsse die Person deiner Wahl 10 Sekunden lang – egal ob kurz und intensiv oder langsam und zärtlich!</item>
+        <item>Ziehe einer Person deiner Wahl so langsam und verführerisch wie möglich das Oberteil aus (nur wenn sie zustimmt)!</item>
+        <item>Lass die Person links von dir eine Stelle an deinem Körper aussuchen (abseits der Intimzone), die sie küsst!</item>
+        <item>Mache eine 15-sekündige, extrem langsame und verführerische Boden- oder Stuhl-Pose!</item>
+        <item>Schreibe der Person deiner Wahl mit dem Finger ein versautes Wort auf den Rücken – sie muss es erraten!</item>
+        <item>Trinke einen Body-Shot (oder normalen Shot) zusammen mit einer Person deiner Wahl!</item>
+
+        <!-- Welle 2: Party, Lustig & Peinlich (+39) -->
+        <item>Imitiere 20 Sekunden lang einen Nachrichtensprecher, der über diese Party berichtet!</item>
+        <item>Trinke deinen nächsten Schluck komplett ohne deine Hände zu benutzen!</item>
+        <item>Mach 10 Sekunden lang den Moonwalk (oder zumindest deinen besten Versuch davon)!</item>
+        <item>Stelle dich auf ein Bein und bleibe so, bis der nächste Spieler fertig gedreht hat!</item>
+        <item>Zeige der Gruppe deine Bildschirmzeit von heute auf dem Handy!</item>
+        <item>Erfinde spontan einen 4-zeiligen Rap über die Person links von dir!</item>
+        <item>Halte für die nächsten 2 Runden ein ernstes Pokerface – jedes Lachen kostet einen Schluck!</item>
+        <item>Mach ein übertrieben dramatisches Zeitlupen-Reenactment davon, wie du ein Tor schießt!</item>
+        <item>Sprich deinen nächsten Satz komplett rückwärts oder in absolutem Kauderwelsch!</item>
+        <item>Lass die Person rechts von dir dein Handy-Hintergrundbild bewerten (und erklären)!</item>
+        <item>Zeige allen die zuletzt gehörten 3 Songs in deiner Musik-App!</item>
+        <item>Tu 20 Sekunden lang so, als wärst du ein Influencer, der gerade ein Glas Wasser vorstellt!</item>
+        <item>Klopfe mit den Händen einen Rhythmus auf den Tisch – die anderen müssen ihn nachklopfen!</item>
+        <item>Spiele 15 Sekunden lang Pantomime für ein Wort, das dir die Person links zuflüstert!</item>
+        <item>Gib jedem in der Runde ein kurzes High-Five mit einem möglichst seltsamen Geräusch dazu!</item>
+        <item>Mach 10 Hampelmänner und rufe bei jedem einzelnen den Namen eines Mitspielers!</item>
+        <item>Versuche 15 Sekunden lang, deine Nase mit der Zunge zu berühren!</item>
+        <item>Stelle einen beliebigen Gegenstand im Raum als Kunstwerk für 1 Million Euro vor!</item>
+        <item>Lass dir von der Gruppe eine neue Sitzposition vorgeben und bleibe eine Runde lang so!</item>
+        <item>Lies den obersten Eintrag aus deinen Handy-Notizen laut vor (falls nichts Privates drin steht)!</item>
+        <item>Sprich die nächsten 2 Runden ausschließlich im Flüsterton!</item>
+        <item>Imitiere 15 Sekunden lang die Stimme und Gestik eines bekannten Schauspielers oder YouTubers!</item>
+        <item>Mach einen Handstand an der Wand – oder 10 Sekunden Plank in der Mitte des Raumes!</item>
+        <item>Gib der Person gegenüber eine völlig sinnlose, aber sehr ernsthafte Lebensweisheit mit!</item>
+        <item>Tu so, als würdest du gerade im Lotto gewinnen und dreh 15 Sekunden lang komplett durch!</item>
+        <item>Trage bis zu deinem nächsten Zug ein Kleidungsstück (z. B. Pulli oder Jacke) verkehrt herum!</item>
+        <item>Versuche 20 Sekunden lang, nicht zu blinzeln – schaffst du es nicht, trink einen Schluck!</item>
+        <item>Erzähle in 20 Sekunden eine völlig frei erfundene Geschichte mit den Wörtern Banane, Polizei und Oma!</item>
+        <item>Stell dich wie ein Bodyguard für eine Runde hinter die Person rechts von dir!</item>
+        <item>Mache ein Gruppen-Selfie, auf dem nur du eine völlig absurde Pose machst!</item>
+        <item>Singe „Happy Birthday“ in der traurigsten Version, die du hinbekommst!</item>
+        <item>Lauf einmal im Krebsgang durch das Zimmer und wieder zurück auf deinen Platz!</item>
+        <item>Nenne innerhalb von 10 Sekunden 5 Dinge, die man im Schlafzimmer und im Baumarkt findet!</item>
+        <item>Tu so, als wärst du ein strenger Fußballtrainer und halte eine 20-Sekunden-Halbzeitansprache an die Gruppe!</item>
+        <item>Lass die Person gegenüber entscheiden, ob du einen Schluck trinkst oder 15 Sekunden tanzt!</item>
+        <item>Sprich deinen nächsten Satz im extremen Slang oder Jugendsprache-Übertriebenheitsmodus!</item>
+        <item>Mach 15 Sekunden lang Schattenboxen gegen einen unsichtbaren Gegner!</item>
+        <item>Zeige deinen besten Roboter-Tanz für 15 Sekunden!</item>
+        <item>Verbeuge dich tief vor jeder Person im Raum und bedanke dich für ihre Anwesenheit!</item>
+
+        <!-- Welle 2: Frech & Flirty (+38) -->
+        <item>Mache der Person rechts von dir ein Kompliment, das sie garantiert zum Erröten bringt!</item>
+        <item>Küsse die Schulter einer Person deiner Wahl ganz sanft!</item>
+        <item>Setze dich für die nächsten 2 Runden neben die Person, die du am anziehendsten findest!</item>
+        <item>Flüstere der Person gegenüber drei Wörter ins Ohr, die sie zum Lächeln bringen!</item>
+        <item>Streichele einer Person deiner Wahl 15 Sekunden lang sanft durch die Haare!</item>
+        <item>Nenne drei Dinge, die du an deinem Gegenüber besonders attraktiv findest!</item>
+        <item>Lass dir von einer Person deiner Wahl ganz sanft über die Wange streicheln!</item>
+        <item>Gib der Person links von dir einen kurzen, charmanten Handkuss!</item>
+        <item>Schau jeder Person in der Runde kurz in die Augen und zwinkere der zu, die du am heißesten findest!</item>
+        <item>Spiele mit einer Person deiner Wahl 15 Sekunden lang eine romantische Filmszene nach!</item>
+        <item>Lege für eine Runde deinen Arm um die Person rechts von dir!</item>
+        <item>Sag einer Person deiner Wahl mit völlig ernster Stimme, warum sie ein Traum-Date wäre!</item>
+        <item>Küsse eine Person deiner Wahl sanft auf die Schläfe oder hinter das Ohr!</item>
+        <item>Lass dich von der Person links von dir 10 Sekunden lang ganz eng umarmen!</item>
+        <item>Erfinde einen romantischen Kosenamen für die Person gegenüber und benutze ihn 3 Runden lang!</item>
+        <item>Flirte 20 Sekunden lang mit der Person links von dir, als würdet ihr euch gerade an einer Bar kennenlernen!</item>
+        <item>Küsse den Handrücken von zwei Personen deiner Wahl!</item>
+        <item>Lehne deinen Kopf für eine ganze Runde an die Schulter der Person rechts oder links von dir!</item>
+        <item>Gib der Person, die zuletzt vor dir dran war, ein ehrliches Kompliment über ihr Outfit!</item>
+        <item>Stelle dich vor dein Gegenüber, halte beide Hände und sage etwas richtig Nettes!</item>
+        <item>Lass eine Person deiner Wahl dein Parfüm oder deinen Hals-Geruch von 1 bis 10 bewerten!</item>
+        <item>Zeige der Runde deinen verführerischsten „Komm her“-Blick!</item>
+        <item>Küsse die Person deiner Wahl auf beide Wangen wie bei einer französischen Begrüßung!</item>
+        <item>Führe mit einer Person deiner Wahl 15 Sekunden lang einen langsamen Stehblues auf!</item>
+        <item>Tippe der Person, die du am ehesten daten würdest, sanft auf die Nasenspitze!</item>
+        <item>Flüstere einer Person deiner Wahl eine geheime Einladung ins Ohr (echt oder gespielt)!</item>
+        <item>Massiere einer Person deiner Wahl 20 Sekunden lang die Hände!</item>
+        <item>Nenne laut das schönste Körpermerkmal der Person rechts von dir!</item>
+        <item>Tausche den Platz mit der Person, neben der du heute am liebsten sitzen möchtest!</item>
+        <item>Gib einer Person deiner Wahl einen ganz langsamen Kuss auf die Wange – nur einen Zentimeter neben dem Mund!</item>
+        <item>Spiele 15 Sekunden lang so, als wärst du unsterblich in dein Gegenüber verliebt!</item>
+        <item>Lass die Person rechts von dir ein Kompliment über dich erraten – danach löse es ehrlich auf!</item>
+        <item>Streife mit deiner Nase sanft an der Wange einer Person deiner Wahl vorbei!</item>
+        <item>Mach der Person links von dir ein charmantes Angebot für ein fiktives erstes Date!</item>
+        <item>Singe einer Person deiner Wahl eine kurze, romantische Zeile direkt in die Augen!</item>
+        <item>Lass eine Person deiner Wahl für eine Runde ihren Kopf auf deine Schulter oder deinen Schoß legen!</item>
+        <item>Gib der Person gegenüber einen Luftkuss mit maximaler Dramatik!</item>
+        <item>Sag der Runde ehrlich, wem hier du am ehesten eine heimliche Nachricht um 2 Uhr nachts schreiben würdest!</item>
+
+        <!-- Welle 2: Pikant, Versaut & 18+ (+39) -->
+        <item>Küsse eine Person deiner Wahl langsam vom Handgelenk bis zum Ellenbogen hoch!</item>
+        <item>Flüstere der Person links von dir eine richtig schmutzige Fantasie ins Ohr!</item>
+        <item>Lass eine Person deiner Wahl 15 Sekunden lang ihre Hände um deine Hüfte legen!</item>
+        <item>Ziehe ein Kleidungsstück aus oder lass dir von der Gruppe eine noch härtere Aufgabe geben!</item>
+        <item>Gib einer Person deiner Wahl einen leidenschaftlichen Kuss auf das Schlüsselbein!</item>
+        <item>Hauche einer Person deiner Wahl ganz langsam ins Ohr und sage dabei nur ihren Namen!</item>
+        <item>Küsse eine Person deiner Wahl 5 Sekunden lang direkt am Halsansatz!</item>
+        <item>Streichele einer Person deiner Wahl langsam über den Rücken (über oder unter dem Shirt, wenn einverstanden)!</item>
+        <item>Nimm ein Stück Eis oder einen Schluck kaltes Getränk und gib danach jemandem deiner Wahl einen kalten Kuss auf den Hals!</item>
+        <item>Lass dir von einer Person deiner Wahl einen sanften Biss ins Ohrläppchen oder an die Schulter geben!</item>
+        <item>Zeige der Runde 15 Sekunden lang deinen heißesten Slow-Motion-Tanz!</item>
+        <item>Setze dich auf den Schoß der Person rechts von dir und schau ihr 15 Sekunden lang intensiv in die Augen!</item>
+        <item>Zähle in 15 Sekunden so viele versaute Synonyme für Sex auf, wie dir einfallen!</item>
+        <item>Lass die Person gegenüber entscheiden, welches deiner Kleidungsstücke du für 2 Runden ablegst (nur Oberbekleidung/Accessoires)!</item>
+        <item>Küsse einer Person deiner Wahl sanft über das Kinn bis kurz vor die Lippen!</item>
+        <item>Streichele langsam mit einem Finger über das Schlüsselbein einer Person deiner Wahl!</item>
+        <item>Beschreibe mit geschlossenen Augen, wie sich der perfekte Kuss für dich anfühlt!</item>
+        <item>Lass eine Person deiner Wahl dir 10 Sekunden lang etwas Versautes ins Ohr flüstern, ohne dass du lachen darfst!</item>
+        <item>Gib einer Person deiner Wahl einen kurzen, aber extrem intensiven Blick-und-Berührungs-Flirt!</item>
+        <item>Mach 10 Sekunden lang verführerische Hüftkreise zur Musik (oder zum Takt der Gruppe)!</item>
+        <item>Küsse die Handfläche einer Person deiner Wahl ganz langsam und schau ihr dabei in die Augen!</item>
+        <item>Lass dich von einer Person deiner Wahl an der Hand nehmen und 15 Sekunden lang eng führen!</item>
+        <item>Ziehe deine Socken und dein Oberteil (oder Pullover/Jacke) so theatralisch wie bei einem Strip aus!</item>
+        <item>Spiele 15 Sekunden lang einen extrem verführerischen Werbespot für Schokolade oder Eis!</item>
+        <item>Küsse eine Person deiner Wahl ganz sanft auf den Nacken!</item>
+        <item>Erzähle in zwei Sätzen, was dich bei deinem Gegenüber am ehesten schwach machen würde!</item>
+        <item>Lass eine Person deiner Wahl deine Hand auf ihre Taille oder Schulter legen und halte sie 20 Sekunden dort!</item>
+        <item>Gib der Person links von dir einen spielerischen Klaps auf den Oberschenkel oder Po!</item>
+        <item>Küsse die Innenseite des Handgelenks einer Person deiner Wahl und hauche danach sanft darüber!</item>
+        <item>Schau einer Person deiner Wahl 10 Sekunden lang auf die Lippen und dann tief in die Augen!</item>
+        <item>Erfinde spontan einen Dirty-Talk-Satz, der gleichzeitig lustig und heiß ist!</item>
+        <item>Lass dir von der Person rechts von dir die Augen verbinden und errate, an welcher Stelle (Wange, Hals, Hand) sie dich berührt!</item>
+        <item>Trinke einen Schluck aus dem Glas einer Person deiner Wahl, während ihr euch tief in die Augen schaut!</item>
+        <item>Umarme eine Person deiner Wahl 15 Sekunden lang so eng, als wolltet ihr euch gleich küssen!</item>
+        <item>Mach der Person deiner Wahl eine 15-sekündige, betont sinnliche Nackenmassage!</item>
+        <item>Küsse eine Person deiner Wahl kurz auf die Lippen – oder mach stattdessen einen 10-Sekunden-Lapdance!</item>
+        <item>Beichte der Person rechts von dir leise ins Ohr, was du zuletzt Erotisches geträumt hast!</item>
+        <item>Lass eine Person deiner Wahl bestimmen, ob du ein Kleidungsstück ausziehst oder zwei Schlucke trinkst!</item>
+        <item>Schließe die Augen und lass eine Person deiner Wahl dich 5 Sekunden lang an einer Stelle oberhalb der Schultern küssen!</item>
     </string-array>
-
-
-
-
-
 </resources>

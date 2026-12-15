@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Dezenter dunkler Tisch-Kreis innerhalb der 66dp Safe-Zone -->
+    <path
+        android:fillColor="#40100703"
+        android:pathData="M54,23 A31,31 0 1,0 54,85 A31,31 0 1,0 54,23 Z" />
+
+    <!-- Goldene Dreh-Bögen (Bewegung & Eleganz) -->
+    <path
+        android:pathData="M31,34 A30,30 0 0,1 74,32"
+        android:strokeWidth="2.4"
+        android:strokeColor="#E5E7AA55"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M77,74 A30,30 0 0,1 34,76"
+        android:strokeWidth="2.4"
+        android:strokeColor="#A8E7AA55"
+        android:strokeLineCap="round" />
+
+    <!-- Schräg gedrehte smaragdgrüne Glasflasche (38° im Uhrzeigersinn, zentriert auf 54,54) -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="38">
+
+        <!-- Weicher Schlagschatten -->
+        <group
+            android:translateX="2.2"
+            android:translateY="1.4">
+            <path
+                android:fillColor="#55000000"
+                android:pathData="M50.5,24.5 L57.5,24.5 L57.5,38.0 C58.0,43.0 64.5,45.2 64.5,51.0 L64.5,79.5 Q64.5,83.5 60.5,83.5 L47.5,83.5 Q43.5,83.5 43.5,79.5 L43.5,51.0 C43.5,45.2 50.0,43.0 50.5,38.0 Z" />
+        </group>
+
+        <!-- Smaragdgrüner Glaskörper mit Tiefenverlauf -->
+        <path
+            android:pathData="M50.5,24.5 L57.5,24.5 L57.5,38.0 C58.0,43.0 64.5,45.2 64.5,51.0 L64.5,79.5 Q64.5,83.5 60.5,83.5 L47.5,83.5 Q43.5,83.5 43.5,79.5 L43.5,51.0 C43.5,45.2 50.0,43.0 50.5,38.0 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endX="64.5"
+                    android:endY="54"
+                    android:startX="43.5"
+                    android:startY="54"
+                    android:type="linear">
+                    <item android:color="#FF0A2E20" android:offset="0.0" />
+                    <item android:color="#FF186345" android:offset="0.24" />
+                    <item android:color="#FF288E65" android:offset="0.46" />
+                    <item android:color="#FF16573D" android:offset="0.74" />
+                    <item android:color="#FF09261B" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Glas-Kante -->
+        <path
+            android:pathData="M50.5,24.5 L57.5,24.5 L57.5,38.0 C58.0,43.0 64.5,45.2 64.5,51.0 L64.5,79.5 Q64.5,83.5 60.5,83.5 L47.5,83.5 Q43.5,83.5 43.5,79.5 L43.5,51.0 C43.5,45.2 50.0,43.0 50.5,38.0 Z"
+            android:strokeWidth="0.7"
+            android:strokeColor="#50B0F5D6" />
+
+        <!-- Goldene Halsfolie -->
+        <path android:pathData="M50.4,24.5 L57.6,24.5 L57.6,34.5 L50.4,34.5 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endX="57.6"
+                    android:endY="29.5"
+                    android:startX="50.4"
+                    android:startY="29.5"
+                    android:type="linear">
+                    <item android:color="#FF8C621C" android:offset="0.0" />
+                    <item android:color="#FFF7DC96" android:offset="0.35" />
+                    <item android:color="#FFD7A548" android:offset="0.70" />
+                    <item android:color="#FF6E4B12" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Korken-Kappe oben -->
+        <path
+            android:fillColor="#FFE7B960"
+            android:pathData="M49.5,22.2 L58.5,22.2 Q59.2,22.2 59.2,23.2 L59.2,24.8 L48.8,24.8 L48.8,23.2 Q48.8,22.2 49.5,22.2 Z" />
+
+        <!-- Goldenes Lounge-Etikett -->
+        <path android:pathData="M46.2,54.5 L61.8,54.5 Q62.8,54.5 62.8,55.5 L62.8,71.5 Q62.8,72.5 61.8,72.5 L46.2,72.5 Q45.2,72.5 45.2,71.5 L45.2,55.5 Q45.2,54.5 46.2,54.5 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endX="62.8"
+                    android:endY="63.5"
+                    android:startX="45.2"
+                    android:startY="63.5"
+                    android:type="linear">
+                    <item android:color="#FFD9C198" android:offset="0.0" />
+                    <item android:color="#FFFDF5E6" android:offset="0.35" />
+                    <item android:color="#FFF3E2C1" android:offset="0.70" />
+                    <item android:color="#FFC9AE82" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Goldrahmen ums Etikett -->
+        <path
+            android:pathData="M46.2,54.5 L61.8,54.5 Q62.8,54.5 62.8,55.5 L62.8,71.5 Q62.8,72.5 61.8,72.5 L46.2,72.5 Q45.2,72.5 45.2,71.5 L45.2,55.5 Q45.2,54.5 46.2,54.5 Z"
+            android:strokeWidth="0.9"
+            android:strokeColor="#FFB8862D" />
+
+        <!-- Smaragdgrünes Rauten-Emblem auf dem Etikett -->
+        <path
+            android:fillColor="#FF175B40"
+            android:pathData="M54,58.5 L57.4,63.0 L54,67.5 L50.6,63.0 Z"
+            android:strokeWidth="0.7"
+            android:strokeColor="#FFC79538" />
+
+        <!-- Glas-Glanzlicht links -->
+        <path
+            android:pathData="M46.8,51.5 L46.8,79.0"
+            android:strokeWidth="1.6"
+            android:strokeColor="#58FFFFFF"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M51.7,36.5 C51.4,41.5 47.1,44.0 46.8,48.5"
+            android:strokeWidth="1.2"
+            android:strokeColor="#65FFFFFF"
+            android:strokeLineCap="round" />
+    </group>
+</vector>

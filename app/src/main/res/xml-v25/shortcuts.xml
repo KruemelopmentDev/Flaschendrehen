@@ -2,7 +2,7 @@
     <shortcut
         android:shortcutId="nonname"
         android:enabled="true"
-        android:icon="@drawable/shortcut2"
+        android:icon="@drawable/ic_shortcut_no_names"
         android:shortcutShortLabel="@string/s1"
         android:shortcutLongLabel="@string/l1"
         android:shortcutDisabledMessage="@string/d">
@@ -17,7 +17,7 @@
     <shortcut
         android:shortcutId="namen"
         android:enabled="true"
-        android:icon="@drawable/shortcut3"
+        android:icon="@drawable/ic_shortcut_classic"
         android:shortcutShortLabel="@string/s3"
         android:shortcutLongLabel="@string/l3"
         android:shortcutDisabledMessage="@string/d">
@@ -32,7 +32,7 @@
     <shortcut
         android:shortcutId="namenreihe1"
         android:enabled="true"
-        android:icon="@drawable/shortcut1"
+        android:icon="@drawable/ic_shortcut_ordered"
         android:shortcutShortLabel="@string/s2"
         android:shortcutLongLabel="@string/l2"
         android:shortcutDisabledMessage="@string/d">
