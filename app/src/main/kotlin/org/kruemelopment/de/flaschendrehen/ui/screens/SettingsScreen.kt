@@ -49,7 +49,6 @@ import androidx.compose.ui.unit.dp
 import org.kruemelopment.de.flaschendrehen.R
 import org.kruemelopment.de.flaschendrehen.data.TaskCounts
 import org.kruemelopment.de.flaschendrehen.data.TaskSourceMode
-import org.kruemelopment.de.flaschendrehen.data.TaskType
 
 private enum class ConfirmDeleteAction {
     TRUTHS,

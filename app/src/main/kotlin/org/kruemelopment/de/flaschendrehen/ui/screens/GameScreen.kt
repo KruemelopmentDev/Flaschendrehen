@@ -1,5 +1,6 @@
 package org.kruemelopment.de.flaschendrehen.ui.screens
 
+import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -111,6 +112,7 @@ fun GameScreen(
         OakWoodTableBackground(dimAlpha = 0.46f)
 
         // Adaptives Spielfeld (Hochformat, Querformat & Tablet)
+        @SuppressLint("UnusedBoxWithConstraintsScope")
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
@@ -120,7 +122,7 @@ fun GameScreen(
             contentAlignment = Alignment.Center
         ) {
             val density = LocalDensity.current
-            val minSide = min(maxWidth, maxHeight)
+            val minSide = min(this@BoxWithConstraints.maxWidth, this@BoxWithConstraints.maxHeight)
             val boardRadiusDp = (minSide * 0.37f).coerceAtLeast(96.dp)
             val boardRadiusPx = with(density) { boardRadiusDp.toPx() }
             val bottleHeight = (minSide * 0.40f).coerceIn(130.dp, 260.dp)

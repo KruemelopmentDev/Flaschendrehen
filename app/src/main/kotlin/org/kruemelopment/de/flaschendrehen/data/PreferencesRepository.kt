@@ -1,6 +1,7 @@
 package org.kruemelopment.de.flaschendrehen.data
 
 import android.content.Context
+import androidx.core.content.edit
 
 /**
  * 100 % kompatibel zu den bisherigen SharedPreferences-Dateien "Einstellungen" und "Start".
@@ -9,25 +10,17 @@ class PreferencesRepository(context: Context) {
 
     private val settingsPrefs =
         context.applicationContext.getSharedPreferences(PREFS_SETTINGS, Context.MODE_PRIVATE)
-    private val startPrefs =
-        context.applicationContext.getSharedPreferences(PREFS_START, Context.MODE_PRIVATE)
-
-    var agbsAccepted: Boolean
-        get() = startPrefs.getBoolean(KEY_AGBS, false)
-        set(value) {
-            startPrefs.edit().putBoolean(KEY_AGBS, value).apply()
-        }
 
     var taskSourceMode: TaskSourceMode
         get() = TaskSourceMode.fromPrefValue(settingsPrefs.getInt(KEY_TASKS_MODE, TaskSourceMode.APP_ONLY.prefValue))
         set(value) {
-            settingsPrefs.edit().putInt(KEY_TASKS_MODE, value.prefValue).apply()
+            settingsPrefs.edit { putInt(KEY_TASKS_MODE, value.prefValue) }
         }
 
     var respinSamePlayer: Boolean
         get() = settingsPrefs.getBoolean(KEY_RESPIN, true)
         set(value) {
-            settingsPrefs.edit().putBoolean(KEY_RESPIN, value).apply()
+            settingsPrefs.edit { putBoolean(KEY_RESPIN, value) }
         }
 
     fun getSavedPlayerGroups(): List<List<String>> {
@@ -61,14 +54,14 @@ class PreferencesRepository(context: Context) {
         }
         if (!alreadyExists) {
             existingGroups.add(0, joined)
-            settingsPrefs.edit()
-                .putString(KEY_NAMES, existingGroups.joinToString(GROUP_DELIMITER))
-                .apply()
+            settingsPrefs.edit {
+                putString(KEY_NAMES, existingGroups.joinToString(GROUP_DELIMITER))
+            }
         }
     }
 
     fun clearSavedPlayerGroups() {
-        settingsPrefs.edit().putString(KEY_NAMES, "").apply()
+        settingsPrefs.edit { putString(KEY_NAMES, "") }
     }
 
     fun getPopupPosition(): Pair<Int, Int>? {
@@ -78,16 +71,14 @@ class PreferencesRepository(context: Context) {
     }
 
     fun savePopupPosition(x: Int, y: Int) {
-        settingsPrefs.edit()
-            .putInt(KEY_POPUP_X, x)
-            .putInt(KEY_POPUP_Y, y)
-            .apply()
+        settingsPrefs.edit {
+            putInt(KEY_POPUP_X, x)
+                .putInt(KEY_POPUP_Y, y)
+        }
     }
 
     companion object {
         private const val PREFS_SETTINGS = "Einstellungen"
-        private const val PREFS_START = "Start"
-        private const val KEY_AGBS = "agbs"
         private const val KEY_TASKS_MODE = "Aufgaben"
         private const val KEY_RESPIN = "Nochmal"
         private const val KEY_NAMES = "Namen"

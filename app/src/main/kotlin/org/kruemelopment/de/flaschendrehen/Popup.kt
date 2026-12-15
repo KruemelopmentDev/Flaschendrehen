@@ -10,7 +10,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.content.res.Resources
-import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.LinearGradient
@@ -23,6 +22,7 @@ import android.graphics.RectF
 import android.graphics.Shader
 import android.os.Build
 import android.os.IBinder
+import android.util.AttributeSet
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
@@ -42,6 +42,8 @@ import org.kruemelopment.de.flaschendrehen.data.PreferencesRepository
 import kotlin.math.hypot
 import kotlin.math.sin
 import kotlin.random.Random
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.withTranslation
 
 object PopupServiceState {
     private val _isRunning = MutableStateFlow(false)
@@ -117,7 +119,7 @@ class Popup : Service() {
             val drawable = ContextCompat.getDrawable(this, R.mipmap.ic_launcher_round)
             drawable?.let {
                 val size = (48 * resources.displayMetrics.density).toInt().coerceAtLeast(64)
-                Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).apply {
+                createBitmap(size, size).apply {
                     val c = Canvas(this)
                     it.setBounds(0, 0, size, size)
                     it.draw(c)
@@ -170,7 +172,8 @@ class Popup : Service() {
         }
 
         // Nativ gezeichneter dunkler Eichenholz-Tisch mit goldenem Lounge-Rahmen
-        val backgroundView = MiniLoungeTableView(applicationContext, cornerRadiusPx).apply {
+        val backgroundView = MiniLoungeTableView(applicationContext).apply {
+            this.cornerRadiusPx = cornerRadiusPx
             layoutParams = FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT
@@ -222,7 +225,7 @@ class Popup : Service() {
             }
         }
 
-        val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+        val wm = getSystemService(WINDOW_SERVICE) as WindowManager
         val touchSlop = ViewConfiguration.get(this).scaledTouchSlop.toFloat()
 
         container.setOnTouchListener(object : View.OnTouchListener {
@@ -326,101 +329,166 @@ class Popup : Service() {
     }
 }
 
-private class MiniLoungeTableView(
+private class MiniLoungeTableView @JvmOverloads constructor(
     context: Context,
-    private val cornerRadiusPx: Float
-) : View(context) {
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : View(context, attrs, defStyleAttr) {
+
+    var cornerRadiusPx: Float = 26f * context.resources.displayMetrics.density
+
+    private val plankCount = 5
+    private val plankColors = arrayOf(
+        intArrayOf(0xFF543117.toInt(), 0xFF6B4121.toInt(), 0xFF543117.toInt()),
+        intArrayOf(0xFF5D371B.toInt(), 0xFF764926.toInt(), 0xFF5D371B.toInt()),
+        intArrayOf(0xFF4F2E15.toInt(), 0xFF653C1E.toInt(), 0xFF4F2E15.toInt()),
+        intArrayOf(0xFF60391C.toInt(), 0xFF7A4D29.toInt(), 0xFF60391C.toInt()),
+        intArrayOf(0xFF523016.toInt(), 0xFF693F20.toInt(), 0xFF523016.toInt())
+    )
+    private val spotlightColors = intArrayOf(0x28FFD399, 0x35140B06, 0x8C0E0704.toInt())
+    private val spotlightStops = floatArrayOf(0f, 0.58f, 1f)
 
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
-    private val grainPath = Path()
     private val rectF = RectF()
+
+    private val plankShaders = arrayOfNulls<LinearGradient>(plankCount)
+    private val darkGrainPath = Path()
+    private val lightGrainPath = Path()
+    private var spotlightShader: RadialGradient? = null
+    private var borderShader: LinearGradient? = null
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        if (w <= 0 || h <= 0) return
+
+        val wf = w.toFloat()
+        val hf = h.toFloat()
+        val plankWidth = wf / plankCount
+
+        darkGrainPath.reset()
+        lightGrainPath.reset()
+
+        for (i in 0 until plankCount) {
+            plankShaders[i] = LinearGradient(
+                0f, 0f, 0f, hf,
+                plankColors[i],
+                null,
+                Shader.TileMode.CLAMP
+            )
+
+            val left = i * plankWidth
+            val lines = 5
+            for (j in 0 until lines) {
+                val baseX = left + plankWidth * ((j + 0.5f) / lines)
+                val amp = plankWidth * 0.06f
+                val targetPath = if ((i + j) % 2 == 0) darkGrainPath else lightGrainPath
+                for (s in 0..10) {
+                    val t = s / 10f
+                    val y = t * hf
+                    val x = (baseX + sin((t * 4.5f + i * 1.5f + j).toDouble()).toFloat() * amp)
+                        .coerceIn(left + 2f, left + plankWidth - 2f)
+                    if (s == 0) targetPath.moveTo(x, y) else targetPath.lineTo(x, y)
+                }
+            }
+        }
+
+        spotlightShader = RadialGradient(
+            wf / 2f, hf / 2f, maxOf(wf, hf) * 0.68f,
+            spotlightColors,
+            spotlightStops,
+            Shader.TileMode.CLAMP
+        )
+
+        val stroke = 2f * resources.displayMetrics.density
+        rectF.set(stroke / 2f, stroke / 2f, wf - stroke / 2f, hf - stroke / 2f)
+        borderPaint.strokeWidth = stroke
+        borderShader = LinearGradient(
+            0f, 0f, 0f, hf,
+            0xCCE7AA55.toInt(),
+            0x668C621C,
+            Shader.TileMode.CLAMP
+        )
+    }
 
     override fun onDraw(canvas: Canvas) {
         val w = width.toFloat()
         val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
 
-        val plankCount = 5
         val plankWidth = w / plankCount
-        val plankColors = listOf(
-            0xFF6B4121.toInt() to 0xFF543117.toInt(),
-            0xFF764926.toInt() to 0xFF5D371B.toInt(),
-            0xFF653C1E.toInt() to 0xFF4F2E15.toInt(),
-            0xFF7A4D29.toInt() to 0xFF60391C.toInt(),
-            0xFF693F20.toInt() to 0xFF523016.toInt()
-        )
-
         for (i in 0 until plankCount) {
             val left = i * plankWidth
-            val (mid, edge) = plankColors[i % plankColors.size]
-            fillPaint.shader = LinearGradient(
-                0f, 0f, 0f, h,
-                intArrayOf(edge, mid, edge),
-                null,
-                Shader.TileMode.CLAMP
-            )
+            fillPaint.shader = plankShaders[i]
             canvas.drawRect(left, 0f, left + plankWidth + 1f, h, fillPaint)
+        }
 
-            // Feine Holzmaserung
-            val lines = 5
-            for (j in 0 until lines) {
-                val baseX = left + plankWidth * ((j + 0.5f) / lines)
-                val amp = plankWidth * 0.06f
-                grainPath.reset()
-                for (s in 0..10) {
-                    val t = s / 10f
-                    val y = t * h
-                    val x = (baseX + sin((t * 4.5f + i * 1.5f + j).toDouble()).toFloat() * amp)
-                        .coerceIn(left + 2f, left + plankWidth - 2f)
-                    if (s == 0) grainPath.moveTo(x, y) else grainPath.lineTo(x, y)
-                }
-                linePaint.color = if ((i + j) % 2 == 0) 0x24281306 else 0x14FFE0B8
-                linePaint.strokeWidth = 1.4f
-                canvas.drawPath(grainPath, linePaint)
-            }
+        // Vorgerechnete Holzmaserung
+        linePaint.strokeWidth = 1.4f
+        linePaint.color = 0x24281306
+        canvas.drawPath(darkGrainPath, linePaint)
+        linePaint.color = 0x14FFE0B8
+        canvas.drawPath(lightGrainPath, linePaint)
 
-            if (i > 0) {
-                linePaint.color = 0x551A0D05
-                linePaint.strokeWidth = 2f
-                canvas.drawLine(left, 0f, left, h, linePaint)
-            }
+        // Plankenfugen
+        linePaint.color = 0x551A0D05
+        linePaint.strokeWidth = 2f
+        for (i in 1 until plankCount) {
+            val left = i * plankWidth
+            canvas.drawLine(left, 0f, left, h, linePaint)
         }
 
         // Warmes Bar-Spotlight + dunkle Lounge-Abdunklung
-        fillPaint.shader = RadialGradient(
-            w / 2f, h / 2f, maxOf(w, h) * 0.68f,
-            intArrayOf(0x28FFD399, 0x35140B06, 0x8C0E0704.toInt()),
-            floatArrayOf(0f, 0.58f, 1f),
-            Shader.TileMode.CLAMP
-        )
+        fillPaint.shader = spotlightShader
         canvas.drawRect(0f, 0f, w, h, fillPaint)
         fillPaint.shader = null
 
         // Dezenter dunkler Lounge-Kreis in der Mitte
+        val circleRadius = minOf(w, h) * 0.39f
         fillPaint.color = 0x30000000
-        canvas.drawCircle(w / 2f, h / 2f, minOf(w, h) * 0.39f, fillPaint)
+        canvas.drawCircle(w / 2f, h / 2f, circleRadius, fillPaint)
         linePaint.color = 0x45E7AA55
         linePaint.strokeWidth = 1.5f * resources.displayMetrics.density
-        canvas.drawCircle(w / 2f, h / 2f, minOf(w, h) * 0.39f, linePaint)
+        canvas.drawCircle(w / 2f, h / 2f, circleRadius, linePaint)
 
         // Edler goldener Außenrahmen
-        val stroke = 2f * resources.displayMetrics.density
-        rectF.set(stroke / 2f, stroke / 2f, w - stroke / 2f, h - stroke / 2f)
-        borderPaint.strokeWidth = stroke
-        borderPaint.shader = LinearGradient(
-            0f, 0f, 0f, h,
-            0xCCE7AA55.toInt(),
-            0x668C621C,
-            Shader.TileMode.CLAMP
-        )
+        borderPaint.shader = borderShader
         canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, borderPaint)
-        borderPaint.shader = null
     }
 }
 
-private class MiniEmeraldBottleView(context: Context) : View(context) {
+private class MiniEmeraldBottleView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : View(context, attrs, defStyleAttr) {
+
+    private val bodyColors = intArrayOf(
+        0xFF0A2E20.toInt(),
+        0xFF15563C.toInt(),
+        0xFF237D58.toInt(),
+        0xFF1A6446.toInt(),
+        0xFF0F3F2C.toInt(),
+        0xFF082419.toInt()
+    )
+    private val bodyStops = floatArrayOf(0f, 0.18f, 0.42f, 0.65f, 0.86f, 1f)
+    private val foilColors = intArrayOf(
+        0xFF8C621C.toInt(),
+        0xFFF3D281.toInt(),
+        0xFFD7A548.toInt(),
+        0xFF6E4B12.toInt()
+    )
+    private val capColors = intArrayOf(
+        0xFF7A5416.toInt(),
+        0xFFF7DC96.toInt(),
+        0xFF9C6D20.toInt()
+    )
+    private val labelColors = intArrayOf(
+        0xFFD6BE96.toInt(),
+        0xFFFBF2E0.toInt(),
+        0xFFE0C89F.toInt()
+    )
 
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -431,48 +499,83 @@ private class MiniEmeraldBottleView(context: Context) : View(context) {
     private val foilPath = Path()
     private val diamondPath = Path()
     private val shoulderGloss = Path()
-    private val rectF = RectF()
+    private val capRect = RectF()
+    private val labelRect = RectF()
+
+    private var bodyShader: LinearGradient? = null
+    private var foilShader: LinearGradient? = null
+    private var capShader: LinearGradient? = null
+    private var labelShader: LinearGradient? = null
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        if (w <= 0 || h <= 0) return
+
+        val wf = w.toFloat()
+        val hf = h.toFloat()
+
+        silhouette.reset()
+        silhouette.moveTo(wf * 0.39f, hf * 0.055f)
+        silhouette.lineTo(wf * 0.61f, hf * 0.055f)
+        silhouette.lineTo(wf * 0.61f, hf * 0.255f)
+        silhouette.cubicTo(wf * 0.62f, hf * 0.335f, wf * 0.83f, hf * 0.365f, wf * 0.83f, hf * 0.455f)
+        silhouette.lineTo(wf * 0.83f, hf * 0.90f)
+        silhouette.quadTo(wf * 0.83f, hf * 0.965f, wf * 0.72f, hf * 0.965f)
+        silhouette.lineTo(wf * 0.28f, hf * 0.965f)
+        silhouette.quadTo(wf * 0.17f, hf * 0.965f, wf * 0.17f, hf * 0.90f)
+        silhouette.lineTo(wf * 0.17f, hf * 0.455f)
+        silhouette.cubicTo(wf * 0.17f, hf * 0.365f, wf * 0.38f, hf * 0.335f, wf * 0.39f, hf * 0.255f)
+        silhouette.close()
+
+        foilPath.reset()
+        foilPath.moveTo(wf * 0.388f, hf * 0.055f)
+        foilPath.lineTo(wf * 0.612f, hf * 0.055f)
+        foilPath.lineTo(wf * 0.612f, hf * 0.205f)
+        foilPath.lineTo(wf * 0.388f, hf * 0.205f)
+        foilPath.close()
+
+        capRect.set(wf * 0.36f, hf * 0.022f, wf * 0.64f, hf * 0.064f)
+
+        val labelLeft = wf * 0.23f
+        val labelTop = hf * 0.51f
+        val labelRight = wf * 0.77f
+        val labelBottom = hf * 0.795f
+        labelRect.set(labelLeft, labelTop, labelRight, labelBottom)
+
+        val cx = wf * 0.5f
+        val cy = labelTop + (labelBottom - labelTop) * 0.45f
+        val d = wf * 0.085f
+        diamondPath.reset()
+        diamondPath.moveTo(cx, cy - d)
+        diamondPath.lineTo(cx + d * 0.78f, cy)
+        diamondPath.lineTo(cx, cy + d)
+        diamondPath.lineTo(cx - d * 0.78f, cy)
+        diamondPath.close()
+
+        shoulderGloss.reset()
+        shoulderGloss.moveTo(wf * 0.43f, hf * 0.23f)
+        shoulderGloss.cubicTo(wf * 0.42f, hf * 0.31f, wf * 0.27f, hf * 0.35f, wf * 0.265f, hf * 0.425f)
+
+        bodyShader = LinearGradient(wf * 0.17f, 0f, wf * 0.83f, 0f, bodyColors, bodyStops, Shader.TileMode.CLAMP)
+        foilShader = LinearGradient(wf * 0.388f, 0f, wf * 0.612f, 0f, foilColors, null, Shader.TileMode.CLAMP)
+        capShader = LinearGradient(wf * 0.36f, 0f, wf * 0.64f, 0f, capColors, null, Shader.TileMode.CLAMP)
+        labelShader = LinearGradient(labelLeft, 0f, labelRight, 0f, labelColors, null, Shader.TileMode.CLAMP)
+    }
 
     override fun onDraw(canvas: Canvas) {
         val w = width.toFloat()
         val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
 
-        silhouette.reset()
-        silhouette.moveTo(w * 0.39f, h * 0.055f)
-        silhouette.lineTo(w * 0.61f, h * 0.055f)
-        silhouette.lineTo(w * 0.61f, h * 0.255f)
-        silhouette.cubicTo(w * 0.62f, h * 0.335f, w * 0.83f, h * 0.365f, w * 0.83f, h * 0.455f)
-        silhouette.lineTo(w * 0.83f, h * 0.90f)
-        silhouette.quadTo(w * 0.83f, h * 0.965f, w * 0.72f, h * 0.965f)
-        silhouette.lineTo(w * 0.28f, h * 0.965f)
-        silhouette.quadTo(w * 0.17f, h * 0.965f, w * 0.17f, h * 0.90f)
-        silhouette.lineTo(w * 0.17f, h * 0.455f)
-        silhouette.cubicTo(w * 0.17f, h * 0.365f, w * 0.38f, h * 0.335f, w * 0.39f, h * 0.255f)
-        silhouette.close()
-
         // 1. Schlagschatten
-        canvas.save()
-        canvas.translate(w * 0.07f, h * 0.024f)
-        fillPaint.shader = null
-        fillPaint.color = 0x45000000
-        canvas.drawPath(silhouette, fillPaint)
-        canvas.restore()
+        canvas.withTranslation(w * 0.07f, h * 0.024f) {
+            fillPaint.shader = null
+            fillPaint.color = 0x45000000
+            drawPath(silhouette, fillPaint)
+        }
 
         // 2. Smaragdgrüner Glaskörper
-        fillPaint.shader = LinearGradient(
-            w * 0.17f, 0f, w * 0.83f, 0f,
-            intArrayOf(
-                0xFF0A2E20.toInt(),
-                0xFF15563C.toInt(),
-                0xFF237D58.toInt(),
-                0xFF1A6446.toInt(),
-                0xFF0F3F2C.toInt(),
-                0xFF082419.toInt()
-            ),
-            floatArrayOf(0f, 0.18f, 0.42f, 0.65f, 0.86f, 1f),
-            Shader.TileMode.CLAMP
-        )
+        fillPaint.shader = bodyShader
         canvas.drawPath(silhouette, fillPaint)
         fillPaint.shader = null
 
@@ -481,61 +584,23 @@ private class MiniEmeraldBottleView(context: Context) : View(context) {
         canvas.drawPath(silhouette, strokePaint)
 
         // 3. Goldene Halsfolie
-        foilPath.reset()
-        foilPath.moveTo(w * 0.388f, h * 0.055f)
-        foilPath.lineTo(w * 0.612f, h * 0.055f)
-        foilPath.lineTo(w * 0.612f, h * 0.205f)
-        foilPath.lineTo(w * 0.388f, h * 0.205f)
-        foilPath.close()
-        fillPaint.shader = LinearGradient(
-            w * 0.388f, 0f, w * 0.612f, 0f,
-            intArrayOf(0xFF8C621C.toInt(), 0xFFF3D281.toInt(), 0xFFD7A548.toInt(), 0xFF6E4B12.toInt()),
-            null,
-            Shader.TileMode.CLAMP
-        )
+        fillPaint.shader = foilShader
         canvas.drawPath(foilPath, fillPaint)
-        fillPaint.shader = null
 
         // 4. Korken-Kappe oben
-        rectF.set(w * 0.36f, h * 0.022f, w * 0.64f, h * 0.064f)
-        fillPaint.shader = LinearGradient(
-            w * 0.36f, 0f, w * 0.64f, 0f,
-            intArrayOf(0xFF7A5416.toInt(), 0xFFF7DC96.toInt(), 0xFF9C6D20.toInt()),
-            null,
-            Shader.TileMode.CLAMP
-        )
-        canvas.drawRoundRect(rectF, w * 0.05f, w * 0.05f, fillPaint)
-        fillPaint.shader = null
+        fillPaint.shader = capShader
+        canvas.drawRoundRect(capRect, w * 0.05f, w * 0.05f, fillPaint)
 
         // 5. Goldenes Lounge-Etikett
-        val labelLeft = w * 0.23f
-        val labelTop = h * 0.51f
-        val labelRight = w * 0.77f
-        val labelBottom = h * 0.795f
-        rectF.set(labelLeft, labelTop, labelRight, labelBottom)
-        fillPaint.shader = LinearGradient(
-            labelLeft, 0f, labelRight, 0f,
-            intArrayOf(0xFFD6BE96.toInt(), 0xFFFBF2E0.toInt(), 0xFFE0C89F.toInt()),
-            null,
-            Shader.TileMode.CLAMP
-        )
-        canvas.drawRoundRect(rectF, w * 0.045f, w * 0.045f, fillPaint)
+        fillPaint.shader = labelShader
+        canvas.drawRoundRect(labelRect, w * 0.045f, w * 0.045f, fillPaint)
         fillPaint.shader = null
 
         strokePaint.color = 0xFFB8862D.toInt()
         strokePaint.strokeWidth = w * 0.02f
-        canvas.drawRoundRect(rectF, w * 0.045f, w * 0.045f, strokePaint)
+        canvas.drawRoundRect(labelRect, w * 0.045f, w * 0.045f, strokePaint)
 
         // Rauten-Emblem
-        val cx = w * 0.5f
-        val cy = labelTop + (labelBottom - labelTop) * 0.45f
-        val d = w * 0.085f
-        diamondPath.reset()
-        diamondPath.moveTo(cx, cy - d)
-        diamondPath.lineTo(cx + d * 0.78f, cy)
-        diamondPath.lineTo(cx, cy + d)
-        diamondPath.lineTo(cx - d * 0.78f, cy)
-        diamondPath.close()
         fillPaint.color = 0xFF175B40.toInt()
         canvas.drawPath(diamondPath, fillPaint)
         strokePaint.color = 0xFFC79538.toInt()
@@ -547,16 +612,17 @@ private class MiniEmeraldBottleView(context: Context) : View(context) {
         strokePaint.strokeWidth = w * 0.045f
         canvas.drawLine(w * 0.26f, h * 0.46f, w * 0.26f, h * 0.89f, strokePaint)
 
-        shoulderGloss.reset()
-        shoulderGloss.moveTo(w * 0.43f, h * 0.23f)
-        shoulderGloss.cubicTo(w * 0.42f, h * 0.31f, w * 0.27f, h * 0.35f, w * 0.265f, h * 0.425f)
         strokePaint.color = 0x58FFFFFF
         strokePaint.strokeWidth = w * 0.032f
         canvas.drawPath(shoulderGloss, strokePaint)
     }
 }
 
-private class MiniCloseButtonView(context: Context) : View(context) {
+private class MiniCloseButtonView @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0
+) : View(context, attrs, defStyleAttr) {
 
     private val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = 0xAA1C120B.toInt()

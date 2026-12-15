@@ -46,6 +46,7 @@ import org.kruemelopment.de.flaschendrehen.ui.theme.FlaschendrehenTheme
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import androidx.core.net.toUri
 
 class MainActivity : ComponentActivity() {
 
@@ -135,7 +136,7 @@ class MainActivity : ComponentActivity() {
         if (!Settings.canDrawOverlays(this)) {
             val permIntent = Intent(
                 Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                Uri.parse("package:$packageName")
+                "package:$packageName".toUri()
             )
             overlayPermissionLauncher.launch(permIntent)
             return

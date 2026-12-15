@@ -1,7 +1,6 @@
 package org.kruemelopment.de.flaschendrehen.ui.components
 
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -29,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.kruemelopment.de.flaschendrehen.BuildConfig
 import org.kruemelopment.de.flaschendrehen.data.TaskCounts
+import androidx.core.net.toUri
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -41,7 +41,7 @@ fun InfoBottomSheet(
 
     fun openUrl(url: String) {
         runCatching {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+            context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
         }
     }
 
@@ -85,7 +85,7 @@ fun InfoBottomSheet(
                         runCatching {
                             val intent = Intent(
                                 Intent.ACTION_SENDTO,
-                                Uri.parse("mailto:kruemelopment.dev@gmail.com")
+                                "mailto:kruemelopment.dev@gmail.com".toUri()
                             ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                             context.startActivity(intent)
                         }
