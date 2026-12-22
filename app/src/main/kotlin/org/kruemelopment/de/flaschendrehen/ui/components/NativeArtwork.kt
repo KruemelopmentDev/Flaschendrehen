@@ -2,11 +2,13 @@ package org.kruemelopment.de.flaschendrehen.ui.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -15,7 +17,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
@@ -29,181 +30,147 @@ import kotlin.math.sin
 /**
  * Nativ gezeichneter, warmer Eichenholz-Tisch im Bar-Lounge-Stil
  * mit feinen Planken, organischer Maserung, warmem Spotlight und sanfter Vignette.
+ * Alle Pfade und Verläufe werden per drawWithCache pro Größe einmalig berechnet.
  */
 @Composable
 fun OakWoodTableBackground(
     modifier: Modifier = Modifier,
     dimAlpha: Float = 0f
 ) {
-    Canvas(modifier = modifier.fillMaxSize()) {
-        val w = size.width
-        val h = size.height
-        val plankCount = 7
-        val plankWidth = w / plankCount
+    Spacer(
+        modifier = modifier
+            .fillMaxSize()
+            .drawWithCache {
+                val w = size.width
+                val h = size.height
+                val plankCount = 7
+                val plankWidth = w / plankCount
 
-        val plankPalettes = listOf(
-            Color(0xFF7B4D29) to Color(0xFF633B1D),
-            Color(0xFF87562E) to Color(0xFF6B4121),
-            Color(0xFF744724) to Color(0xFF5D371B),
-            Color(0xFF8D5B32) to Color(0xFF704523),
-            Color(0xFF794B28) to Color(0xFF60391C),
-            Color(0xFF84532C) to Color(0xFF683E1F),
-            Color(0xFF764825) to Color(0xFF5E381B)
-        )
-
-        // 1. Eichenholz-Planken mit dezentem Farbverlauf
-        for (i in 0 until plankCount) {
-            val left = i * plankWidth
-            val (topColor, bottomColor) = plankPalettes[i % plankPalettes.size]
-            drawRect(
-                brush = Brush.verticalGradient(
-                    colors = listOf(bottomColor, topColor, bottomColor),
-                    startY = 0f,
-                    endY = h
-                ),
-                topLeft = Offset(left, 0f),
-                size = Size(plankWidth + 1f, h)
-            )
-
-            // 2. Organische Holzmaserung pro Planke
-            drawWoodGrainForPlank(
-                left = left,
-                plankWidth = plankWidth,
-                height = h,
-                seed = i + 1
-            )
-
-            // 3. Feine Plankenfuge
-            if (i > 0) {
-                drawLine(
-                    color = Color(0x551A0D05),
-                    start = Offset(left, 0f),
-                    end = Offset(left, h),
-                    strokeWidth = 2.5f
+                val plankPalettes = listOf(
+                    Color(0xFF7B4D29) to Color(0xFF633B1D),
+                    Color(0xFF87562E) to Color(0xFF6B4121),
+                    Color(0xFF744724) to Color(0xFF5D371B),
+                    Color(0xFF8D5B32) to Color(0xFF704523),
+                    Color(0xFF794B28) to Color(0xFF60391C),
+                    Color(0xFF84532C) to Color(0xFF683E1F),
+                    Color(0xFF764825) to Color(0xFF5E381B)
                 )
-                drawLine(
-                    color = Color(0x18FFDAB0),
-                    start = Offset(left + 2f, 0f),
-                    end = Offset(left + 2f, h),
-                    strokeWidth = 1.2f
+
+                val plankBrushes = List(plankCount) { i ->
+                    val (topColor, bottomColor) = plankPalettes[i % plankPalettes.size]
+                    Brush.verticalGradient(
+                        colors = listOf(bottomColor, topColor, bottomColor),
+                        startY = 0f,
+                        endY = h
+                    )
+                }
+
+                val darkGrainPath = Path()
+                val lightGrainPath = Path()
+                val lines = 9
+                val steps = 16
+                for (i in 0 until plankCount) {
+                    val left = i * plankWidth
+                    val seed = i + 1
+                    for (j in 0 until lines) {
+                        val ratio = (j + 0.5f) / lines
+                        val baseX = left + plankWidth * ratio
+                        val phase = seed * 1.7f + j * 0.85f
+                        val amp = plankWidth * (0.045f + (j % 3) * 0.015f)
+                        val target = if ((j + seed) % 2 == 0) darkGrainPath else lightGrainPath
+                        for (s in 0..steps) {
+                            val t = s / steps.toFloat()
+                            val y = t * h
+                            val wave = sin((t * 5.2f + phase).toDouble()).toFloat() * amp
+                            val x = (baseX + wave).coerceIn(left + 2f, left + plankWidth - 2f)
+                            if (s == 0) target.moveTo(x, y) else target.lineTo(x, y)
+                        }
+                    }
+                }
+
+                val spotlightBrush = Brush.radialGradient(
+                    colorStops = arrayOf(
+                        0.0f to Color(0x38FFD399),
+                        0.42f to Color(0x10FFB969),
+                        0.75f to Color(0x38190D06),
+                        1.0f to Color(0x780D0603)
+                    ),
+                    center = Offset(w / 2f, h / 2f),
+                    radius = size.maxDimension * 0.72f
                 )
+
+                val darkGrainStroke = Stroke(width = 1.6f)
+                val lightGrainStroke = Stroke(width = 1.1f)
+                val dimColor = if (dimAlpha > 0f) Color(0xFF140D08).copy(alpha = dimAlpha) else null
+
+                onDrawBehind {
+                    for (i in 0 until plankCount) {
+                        val left = i * plankWidth
+                        drawRect(
+                            brush = plankBrushes[i],
+                            topLeft = Offset(left, 0f),
+                            size = Size(plankWidth + 1f, h)
+                        )
+                    }
+
+                    drawPath(path = darkGrainPath, color = Color(0x20281306), style = darkGrainStroke)
+                    drawPath(path = lightGrainPath, color = Color(0x14FFE0B8), style = lightGrainStroke)
+
+                    for (i in 1 until plankCount) {
+                        val left = i * plankWidth
+                        drawLine(
+                            color = Color(0x551A0D05),
+                            start = Offset(left, 0f),
+                            end = Offset(left, h),
+                            strokeWidth = 2.5f
+                        )
+                        drawLine(
+                            color = Color(0x18FFDAB0),
+                            start = Offset(left + 2f, 0f),
+                            end = Offset(left + 2f, h),
+                            strokeWidth = 1.2f
+                        )
+                    }
+
+                    drawRect(brush = spotlightBrush, size = size)
+
+                    if (dimColor != null) {
+                        drawRect(color = dimColor, size = size)
+                    }
+                }
             }
-        }
-
-        // 4. Warmes Bar-Spotlight in der Tischmitte
-        val center = Offset(w / 2f, h / 2f)
-        val maxRadius = size.maxDimension * 0.72f
-        drawRect(
-            brush = Brush.radialGradient(
-                colorStops = arrayOf(
-                    0.0f to Color(0x38FFD399),
-                    0.42f to Color(0x10FFB969),
-                    0.75f to Color(0x38190D06),
-                    1.0f to Color(0x780D0603)
-                ),
-                center = center,
-                radius = maxRadius
-            ),
-            size = size
-        )
-
-        // Optionales leichtes Abdunkeln (z. B. fürs Hauptmenü)
-        if (dimAlpha > 0f) {
-            drawRect(
-                color = Color(0xFF140D08).copy(alpha = dimAlpha),
-                size = size
-            )
-        }
-    }
-}
-
-private fun DrawScope.drawWoodGrainForPlank(
-    left: Float,
-    plankWidth: Float,
-    height: Float,
-    seed: Int
-) {
-    val lines = 9
-    for (j in 0 until lines) {
-        val ratio = (j + 0.5f) / lines
-        val baseX = left + plankWidth * ratio
-        val phase = seed * 1.7f + j * 0.85f
-        val amp = plankWidth * (0.045f + (j % 3) * 0.015f)
-        val path = Path()
-        val steps = 16
-        for (s in 0..steps) {
-            val t = s / steps.toFloat()
-            val y = t * height
-            val wave = sin((t * 5.2f + phase).toDouble()).toFloat() * amp
-            val x = (baseX + wave).coerceIn(left + 2f, left + plankWidth - 2f)
-            if (s == 0) path.moveTo(x, y) else path.lineTo(x, y)
-        }
-        val isDarkLine = (j + seed) % 2 == 0
-        drawPath(
-            path = path,
-            color = if (isDarkLine) Color(0x20281306) else Color(0x14FFE0B8),
-            style = Stroke(width = if (isDarkLine) 1.6f else 1.1f)
-        )
-    }
+    )
 }
 
 /**
  * Nativ gezeichnete smaragdgrüne Glasflasche mit goldenem Etikett,
  * goldener Halsfolie, Korken/Kronkorken, Glasglanz und weichem Schlagschatten.
- * Flaschenhals zeigt exakt auf 0° (12 Uhr).
+ * Flaschenhals zeigt exakt auf 0° (12 Uhr). Alle Pfade/Brushes werden gecacht.
  */
 @Composable
 fun EmeraldLoungeBottle(
     modifier: Modifier = Modifier
 ) {
-    Canvas(modifier = modifier) {
-        val w = size.width
-        val h = size.height
+    Spacer(
+        modifier = modifier.drawWithCache {
+            val w = size.width
+            val h = size.height
 
-        fun buildBottleSilhouette(): Path = Path().apply {
-            // Start oben links am Flaschenhals
-            moveTo(w * 0.39f, h * 0.055f)
-            lineTo(w * 0.61f, h * 0.055f)
-            // Rechter Hals
-            lineTo(w * 0.61f, h * 0.255f)
-            // Rechte Schulter (weiche Kurve)
-            cubicTo(
-                w * 0.62f, h * 0.335f,
-                w * 0.83f, h * 0.365f,
-                w * 0.83f, h * 0.455f
-            )
-            // Rechter Körper
-            lineTo(w * 0.83f, h * 0.90f)
-            // Abgerundeter Boden rechts
-            quadraticTo(w * 0.83f, h * 0.965f, w * 0.72f, h * 0.965f)
-            lineTo(w * 0.28f, h * 0.965f)
-            // Abgerundeter Boden links
-            quadraticTo(w * 0.17f, h * 0.965f, w * 0.17f, h * 0.90f)
-            // Linker Körper
-            lineTo(w * 0.17f, h * 0.455f)
-            // Linke Schulter
-            cubicTo(
-                w * 0.17f, h * 0.365f,
-                w * 0.38f, h * 0.335f,
-                w * 0.39f, h * 0.255f
-            )
-            close()
-        }
+            val silhouette = Path().apply {
+                moveTo(w * 0.39f, h * 0.055f)
+                lineTo(w * 0.61f, h * 0.055f)
+                lineTo(w * 0.61f, h * 0.255f)
+                cubicTo(w * 0.62f, h * 0.335f, w * 0.83f, h * 0.365f, w * 0.83f, h * 0.455f)
+                lineTo(w * 0.83f, h * 0.90f)
+                quadraticTo(w * 0.83f, h * 0.965f, w * 0.72f, h * 0.965f)
+                lineTo(w * 0.28f, h * 0.965f)
+                quadraticTo(w * 0.17f, h * 0.965f, w * 0.17f, h * 0.90f)
+                lineTo(w * 0.17f, h * 0.455f)
+                cubicTo(w * 0.17f, h * 0.365f, w * 0.38f, h * 0.335f, w * 0.39f, h * 0.255f)
+                close()
+            }
 
-        val silhouette = buildBottleSilhouette()
-
-        // 1. Weicher mehrschichtiger Schlagschatten auf dem Holztisch
-        withTransform({ translate(left = w * 0.085f, top = h * 0.028f) }) {
-            drawPath(path = silhouette, color = Color(0x28000000))
-        }
-        withTransform({ translate(left = w * 0.048f, top = h * 0.016f) }) {
-            drawPath(path = silhouette, color = Color(0x3E000000))
-        }
-
-        // 2. Smaragdgrüner Glaskörper mit realistischem Tiefenverlauf
-        drawPath(
-            path = silhouette,
-            brush = Brush.horizontalGradient(
+            val bodyBrush = Brush.horizontalGradient(
                 colorStops = arrayOf(
                     0.0f to Color(0xFF0A2E20),
                     0.18f to Color(0xFF15563C),
@@ -215,26 +182,15 @@ fun EmeraldLoungeBottle(
                 startX = w * 0.17f,
                 endX = w * 0.83f
             )
-        )
 
-        // Subtile Glas-Kante (Rim)
-        drawPath(
-            path = silhouette,
-            color = Color(0x45A8F0CE),
-            style = Stroke(width = w * 0.016f)
-        )
-
-        // 3. Goldene Halsfolie (oberer Flaschenhals)
-        val foilPath = Path().apply {
-            moveTo(w * 0.388f, h * 0.055f)
-            lineTo(w * 0.612f, h * 0.055f)
-            lineTo(w * 0.612f, h * 0.205f)
-            lineTo(w * 0.388f, h * 0.205f)
-            close()
-        }
-        drawPath(
-            path = foilPath,
-            brush = Brush.horizontalGradient(
+            val foilPath = Path().apply {
+                moveTo(w * 0.388f, h * 0.055f)
+                lineTo(w * 0.612f, h * 0.055f)
+                lineTo(w * 0.612f, h * 0.205f)
+                lineTo(w * 0.388f, h * 0.205f)
+                close()
+            }
+            val foilBrush = Brush.horizontalGradient(
                 colorStops = arrayOf(
                     0.0f to Color(0xFF8C621C),
                     0.28f to Color(0xFFF3D281),
@@ -245,37 +201,19 @@ fun EmeraldLoungeBottle(
                 startX = w * 0.388f,
                 endX = w * 0.612f
             )
-        )
-        // Feiner Goldring unten an der Halsfolie
-        drawLine(
-            color = Color(0xFFFFEAB0),
-            start = Offset(w * 0.388f, h * 0.205f),
-            end = Offset(w * 0.612f, h * 0.205f),
-            strokeWidth = h * 0.008f
-        )
 
-        // 4. Flaschenkopf / Korken-Kappe (oben bei 12 Uhr)
-        drawRoundRect(
-            brush = Brush.horizontalGradient(
+            val capBrush = Brush.horizontalGradient(
                 colors = listOf(Color(0xFF7A5416), Color(0xFFF7DC96), Color(0xFF9C6D20)),
                 startX = w * 0.36f,
                 endX = w * 0.64f
-            ),
-            topLeft = Offset(w * 0.36f, h * 0.022f),
-            size = Size(w * 0.28f, h * 0.042f),
-            cornerRadius = CornerRadius(w * 0.05f, w * 0.05f)
-        )
+            )
 
-        // 5. Goldenes Lounge-Etikett in der Mitte
-        val labelLeft = w * 0.23f
-        val labelTop = h * 0.51f
-        val labelW = w * 0.54f
-        val labelH = h * 0.285f
-        val labelCorner = CornerRadius(w * 0.045f, w * 0.045f)
-
-        // Etikett-Hintergrund (warmes Creme-Gold)
-        drawRoundRect(
-            brush = Brush.horizontalGradient(
+            val labelLeft = w * 0.23f
+            val labelTop = h * 0.51f
+            val labelW = w * 0.54f
+            val labelH = h * 0.285f
+            val labelCorner = CornerRadius(w * 0.045f, w * 0.045f)
+            val labelBrush = Brush.horizontalGradient(
                 colorStops = arrayOf(
                     0.0f to Color(0xFFD6BE96),
                     0.25f to Color(0xFFFBF2E0),
@@ -285,109 +223,125 @@ fun EmeraldLoungeBottle(
                 ),
                 startX = labelLeft,
                 endX = labelLeft + labelW
-            ),
-            topLeft = Offset(labelLeft, labelTop),
-            size = Size(labelW, labelH),
-            cornerRadius = labelCorner
-        )
+            )
 
-        // Äußerer Goldrahmen
-        drawRoundRect(
-            color = Color(0xFFB8862D),
-            topLeft = Offset(labelLeft, labelTop),
-            size = Size(labelW, labelH),
-            cornerRadius = labelCorner,
-            style = Stroke(width = w * 0.018f)
-        )
+            val cx = w * 0.5f
+            val cy = labelTop + labelH * 0.44f
+            val dSize = w * 0.085f
+            val diamond = Path().apply {
+                moveTo(cx, cy - dSize)
+                lineTo(cx + dSize * 0.78f, cy)
+                lineTo(cx, cy + dSize)
+                lineTo(cx - dSize * 0.78f, cy)
+                close()
+            }
 
-        // Innerer Zierrahmen
-        val inset = w * 0.036f
-        drawRoundRect(
-            color = Color(0x998C621C),
-            topLeft = Offset(labelLeft + inset, labelTop + inset),
-            size = Size(labelW - inset * 2f, labelH - inset * 2f),
-            cornerRadius = CornerRadius(w * 0.025f, w * 0.025f),
-            style = Stroke(width = w * 0.008f)
-        )
-
-        // Kleines goldenes Rauten-Emblem auf dem Etikett
-        val cx = w * 0.5f
-        val cy = labelTop + labelH * 0.44f
-        val dSize = w * 0.085f
-        val diamond = Path().apply {
-            moveTo(cx, cy - dSize)
-            lineTo(cx + dSize * 0.78f, cy)
-            lineTo(cx, cy + dSize)
-            lineTo(cx - dSize * 0.78f, cy)
-            close()
-        }
-        drawPath(path = diamond, color = Color(0xFF175B40))
-        drawPath(path = diamond, color = Color(0xFFC79538), style = Stroke(width = w * 0.014f))
-
-        // Dezente Zierlinien unter dem Emblem
-        drawLine(
-            color = Color(0xBB8C621C),
-            start = Offset(cx - labelW * 0.28f, labelTop + labelH * 0.72f),
-            end = Offset(cx + labelW * 0.28f, labelTop + labelH * 0.72f),
-            strokeWidth = w * 0.012f,
-            cap = StrokeCap.Round
-        )
-        drawLine(
-            color = Color(0x808C621C),
-            start = Offset(cx - labelW * 0.16f, labelTop + labelH * 0.80f),
-            end = Offset(cx + labelW * 0.16f, labelTop + labelH * 0.80f),
-            strokeWidth = w * 0.009f,
-            cap = StrokeCap.Round
-        )
-
-        // 6. Glas-Glanzlichter (Highlights links & Schulter)
-        val leftGloss = Path().apply {
-            moveTo(w * 0.26f, h * 0.46f)
-            lineTo(w * 0.26f, h * 0.89f)
-        }
-        drawPath(
-            path = leftGloss,
-            brush = Brush.verticalGradient(
+            val leftGloss = Path().apply {
+                moveTo(w * 0.26f, h * 0.46f)
+                lineTo(w * 0.26f, h * 0.89f)
+            }
+            val leftGlossBrush = Brush.verticalGradient(
                 colors = listOf(Color(0x55FFFFFF), Color(0x28FFFFFF), Color(0x05FFFFFF)),
                 startY = h * 0.46f,
                 endY = h * 0.89f
-            ),
-            style = Stroke(width = w * 0.048f, cap = StrokeCap.Round)
-        )
-
-        // Schulter-Glanzkurve links
-        val shoulderGloss = Path().apply {
-            moveTo(w * 0.43f, h * 0.23f)
-            cubicTo(
-                w * 0.42f, h * 0.31f,
-                w * 0.27f, h * 0.35f,
-                w * 0.265f, h * 0.425f
             )
+            val shoulderGloss = Path().apply {
+                moveTo(w * 0.43f, h * 0.23f)
+                cubicTo(w * 0.42f, h * 0.31f, w * 0.27f, h * 0.35f, w * 0.265f, h * 0.425f)
+            }
+
+            val rimStroke = Stroke(width = w * 0.016f)
+            val labelOuterStroke = Stroke(width = w * 0.018f)
+            val labelInnerStroke = Stroke(width = w * 0.008f)
+            val diamondStroke = Stroke(width = w * 0.014f)
+            val leftGlossStroke = Stroke(width = w * 0.048f, cap = StrokeCap.Round)
+            val shoulderGlossStroke = Stroke(width = w * 0.032f, cap = StrokeCap.Round)
+            val inset = w * 0.036f
+
+            onDrawBehind {
+                withTransform({ translate(left = w * 0.085f, top = h * 0.028f) }) {
+                    drawPath(path = silhouette, color = Color(0x28000000))
+                }
+                withTransform({ translate(left = w * 0.048f, top = h * 0.016f) }) {
+                    drawPath(path = silhouette, color = Color(0x3E000000))
+                }
+
+                drawPath(path = silhouette, brush = bodyBrush)
+                drawPath(path = silhouette, color = Color(0x45A8F0CE), style = rimStroke)
+
+                drawPath(path = foilPath, brush = foilBrush)
+                drawLine(
+                    color = Color(0xFFFFEAB0),
+                    start = Offset(w * 0.388f, h * 0.205f),
+                    end = Offset(w * 0.612f, h * 0.205f),
+                    strokeWidth = h * 0.008f
+                )
+
+                drawRoundRect(
+                    brush = capBrush,
+                    topLeft = Offset(w * 0.36f, h * 0.022f),
+                    size = Size(w * 0.28f, h * 0.042f),
+                    cornerRadius = CornerRadius(w * 0.05f, w * 0.05f)
+                )
+
+                drawRoundRect(
+                    brush = labelBrush,
+                    topLeft = Offset(labelLeft, labelTop),
+                    size = Size(labelW, labelH),
+                    cornerRadius = labelCorner
+                )
+                drawRoundRect(
+                    color = Color(0xFFB8862D),
+                    topLeft = Offset(labelLeft, labelTop),
+                    size = Size(labelW, labelH),
+                    cornerRadius = labelCorner,
+                    style = labelOuterStroke
+                )
+                drawRoundRect(
+                    color = Color(0x998C621C),
+                    topLeft = Offset(labelLeft + inset, labelTop + inset),
+                    size = Size(labelW - inset * 2f, labelH - inset * 2f),
+                    cornerRadius = CornerRadius(w * 0.025f, w * 0.025f),
+                    style = labelInnerStroke
+                )
+
+                drawPath(path = diamond, color = Color(0xFF175B40))
+                drawPath(path = diamond, color = Color(0xFFC79538), style = diamondStroke)
+
+                drawLine(
+                    color = Color(0xBB8C621C),
+                    start = Offset(cx - labelW * 0.28f, labelTop + labelH * 0.72f),
+                    end = Offset(cx + labelW * 0.28f, labelTop + labelH * 0.72f),
+                    strokeWidth = w * 0.012f,
+                    cap = StrokeCap.Round
+                )
+                drawLine(
+                    color = Color(0x808C621C),
+                    start = Offset(cx - labelW * 0.16f, labelTop + labelH * 0.80f),
+                    end = Offset(cx + labelW * 0.16f, labelTop + labelH * 0.80f),
+                    strokeWidth = w * 0.009f,
+                    cap = StrokeCap.Round
+                )
+
+                drawPath(path = leftGloss, brush = leftGlossBrush, style = leftGlossStroke)
+                drawPath(path = shoulderGloss, color = Color(0x58FFFFFF), style = shoulderGlossStroke)
+                drawLine(
+                    color = Color(0x28B8F5D8),
+                    start = Offset(w * 0.775f, h * 0.48f),
+                    end = Offset(w * 0.775f, h * 0.88f),
+                    strokeWidth = w * 0.02f,
+                    cap = StrokeCap.Round
+                )
+                drawLine(
+                    color = Color(0x30A8E8C8),
+                    start = Offset(w * 0.30f, h * 0.942f),
+                    end = Offset(w * 0.70f, h * 0.942f),
+                    strokeWidth = h * 0.010f,
+                    cap = StrokeCap.Round
+                )
+            }
         }
-        drawPath(
-            path = shoulderGloss,
-            color = Color(0x58FFFFFF),
-            style = Stroke(width = w * 0.032f, cap = StrokeCap.Round)
-        )
-
-        // Feiner Kantenreflex rechts
-        drawLine(
-            color = Color(0x28B8F5D8),
-            start = Offset(w * 0.775f, h * 0.48f),
-            end = Offset(w * 0.775f, h * 0.88f),
-            strokeWidth = w * 0.02f,
-            cap = StrokeCap.Round
-        )
-
-        // Dezenter Boden-Glanz
-        drawLine(
-            color = Color(0x30A8E8C8),
-            start = Offset(w * 0.30f, h * 0.942f),
-            end = Offset(w * 0.70f, h * 0.942f),
-            strokeWidth = h * 0.010f,
-            cap = StrokeCap.Round
-        )
-    }
+    )
 }
 
 /**

@@ -1,0 +1,23 @@
+# Gradle & Kotlin Caches / Build Outputs
+.gradle/
+.kotlin/
+build/
+app/build/
+app/release/
+
+# IDE
+.idea/
+*.iml
+local_history.patch
+
+# Lokale Umgebung & Signatur-Geheimnisse (NIEMALS einchecken!)
+local.properties
+*.jks
+*.keystore
+*.pepk
+/keytool
+google-services.json
+/app/src/main/res/values/game-ids.xml
+
+# Lokale Promo-Videos & HyperFrames-Renders
+videos/

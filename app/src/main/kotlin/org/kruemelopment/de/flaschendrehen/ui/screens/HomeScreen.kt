@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -36,6 +37,7 @@ import androidx.compose.material.icons.rounded.Whatshot
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -53,6 +55,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -176,7 +179,11 @@ fun HomeScreen(
                         verticalArrangement = Arrangement.SpaceBetween,
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        HomeHeader(compact = true)
+                        HomeHeader(
+                            compact = true,
+                            onOpenInfo = onOpenInfo,
+                            onOpenSettings = onOpenSettings
+                        )
                         PrimaryActions(
                             isMiniVersionRunning = isMiniVersionRunning,
                             onStartGame = onStartGame,
@@ -184,9 +191,9 @@ fun HomeScreen(
                         )
                         BottomToolbar(
                             taskCounts = taskCounts,
-                            onOpenCustomTasks = onOpenCustomTasks,
-                            onOpenSettings = onOpenSettings,
-                            onOpenInfo = onOpenInfo
+                            compact = true,
+                            modifier = Modifier.fillMaxWidth(0.88f),
+                            onOpenCustomTasks = onOpenCustomTasks
                         )
                     }
                 }
@@ -198,7 +205,11 @@ fun HomeScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.SpaceBetween
                 ) {
-                    HomeHeader(compact = false)
+                    HomeHeader(
+                        compact = false,
+                        onOpenInfo = onOpenInfo,
+                        onOpenSettings = onOpenSettings
+                    )
 
                     Column(
                         modifier = Modifier.fillMaxWidth(),
@@ -232,12 +243,18 @@ fun HomeScreen(
                         }
                     }
 
-                    Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 20.dp)
+                            .padding(bottom = 4.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
                         BottomToolbar(
                             taskCounts = taskCounts,
-                            onOpenCustomTasks = onOpenCustomTasks,
-                            onOpenSettings = onOpenSettings,
-                            onOpenInfo = onOpenInfo
+                            compact = false,
+                            modifier = Modifier.fillMaxWidth(0.88f),
+                            onOpenCustomTasks = onOpenCustomTasks
                         )
                     }
                 }
@@ -247,23 +264,60 @@ fun HomeScreen(
 }
 
 @Composable
-private fun HomeHeader(compact: Boolean) {
-    Column(
-        modifier = Modifier.padding(horizontal = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+private fun HomeHeader(
+    compact: Boolean,
+    onOpenInfo: () -> Unit,
+    onOpenSettings: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = if (compact) 4.dp else 14.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = stringResource(R.string.app_name),
-            style = if (compact) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.displaySmall,
-            fontWeight = FontWeight.ExtraBold,
-            color = MaterialTheme.colorScheme.primary
-        )
-        if (!compact) {
-            Spacer(Modifier.height(2.dp))
+        FilledTonalIconButton(
+            onClick = onOpenInfo,
+            shape = CircleShape
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Info,
+                contentDescription = "Info"
+            )
+        }
+
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .padding(horizontal = 6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
             Text(
-                text = "Wahrheit, Pflicht oder Konsum",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                text = stringResource(R.string.app_name),
+                style = if (compact) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.ExtraBold,
+                color = MaterialTheme.colorScheme.primary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            if (!compact) {
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    text = "Wahrheit, Pflicht oder Konsum",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+
+        FilledTonalIconButton(
+            onClick = onOpenSettings,
+            shape = CircleShape
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Settings,
+                contentDescription = "Optionen"
             )
         }
     }
@@ -480,132 +534,109 @@ private fun PrimaryActions(
 @Composable
 private fun BottomToolbar(
     taskCounts: TaskCounts,
-    onOpenCustomTasks: (TaskType) -> Unit,
-    onOpenSettings: () -> Unit,
-    onOpenInfo: () -> Unit
+    compact: Boolean,
+    modifier: Modifier = Modifier,
+    onOpenCustomTasks: (TaskType) -> Unit
 ) {
+    val barShape = RoundedCornerShape(16.dp)
+    val borderColor = MaterialTheme.colorScheme.outlineVariant
+
     Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(26.dp),
+        modifier = modifier,
+        shape = barShape,
         color = Color.Transparent,
-        border = BorderStroke(
-            width = 1.dp,
-            brush = Brush.verticalGradient(
-                colors = listOf(
-                    MaterialTheme.colorScheme.primary.copy(alpha = 0.45f),
-                    MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f)
-                )
-            )
-        ),
-        shadowElevation = 8.dp
+        border = BorderStroke(1.dp, borderColor)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .height(IntrinsicSize.Min)
                 .background(
                     Brush.verticalGradient(
                         colors = listOf(
-                            Color(0xF0311F14),
-                            Color(0xF520130B)
+                            Color(0xFF332014),
+                            Color(0xFF24150C)
                         )
                     )
-                )
-                .padding(horizontal = 6.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            DockActionItem(
+            SegmentedTaskItem(
                 icon = Icons.Rounded.Psychology,
-                label = "Wahrheit",
-                accentColor = TruthColor,
-                badgeCount = taskCounts.customTruths,
+                title = "Wahrheit",
+                subtitle = if (taskCounts.customTruths > 0) "${taskCounts.customTruths} eigene" else "Eigene erstellen",
+                iconTint = TruthColor,
+                compact = compact,
                 modifier = Modifier.weight(1f),
                 onClick = { onOpenCustomTasks(TaskType.TRUTH) }
             )
-            DockActionItem(
+
+            Box(
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .width(1.dp)
+                    .background(borderColor)
+            )
+
+            SegmentedTaskItem(
                 icon = Icons.Rounded.Whatshot,
-                label = "Pflicht",
-                accentColor = DareColor,
-                badgeCount = taskCounts.customDares,
+                title = "Pflicht",
+                subtitle = if (taskCounts.customDares > 0) "${taskCounts.customDares} eigene" else "Eigene erstellen",
+                iconTint = DareColor,
+                compact = compact,
                 modifier = Modifier.weight(1f),
                 onClick = { onOpenCustomTasks(TaskType.DARE) }
-            )
-            DockActionItem(
-                icon = Icons.Rounded.Settings,
-                label = "Optionen",
-                accentColor = MaterialTheme.colorScheme.primary,
-                badgeCount = 0,
-                modifier = Modifier.weight(1f),
-                onClick = onOpenSettings
-            )
-            DockActionItem(
-                icon = Icons.Rounded.Info,
-                label = "Info",
-                accentColor = MaterialTheme.colorScheme.secondary,
-                badgeCount = 0,
-                modifier = Modifier.weight(1f),
-                onClick = onOpenInfo
             )
         }
     }
 }
 
 @Composable
-private fun DockActionItem(
+private fun SegmentedTaskItem(
     icon: ImageVector,
-    label: String,
-    accentColor: Color,
-    badgeCount: Int,
+    title: String,
+    subtitle: String,
+    iconTint: Color,
+    compact: Boolean,
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
-    Column(
+    Row(
         modifier = modifier
-            .clip(RoundedCornerShape(18.dp))
-            .clickable(onClick = onClick)
-            .padding(vertical = 7.dp, horizontal = 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+            .fillMaxHeight()
+            .clickable(
+                role = Role.Button,
+                onClick = onClick
+            )
+            .padding(
+                horizontal = if (compact) 10.dp else 12.dp,
+                vertical = if (compact) 9.dp else 12.dp
+            ),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 10.dp)
     ) {
-        Box(contentAlignment = Alignment.TopEnd) {
-            Surface(
-                modifier = Modifier.size(38.dp),
-                shape = CircleShape,
-                color = accentColor.copy(alpha = 0.16f),
-                border = BorderStroke(1.dp, accentColor.copy(alpha = 0.35f))
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = label,
-                        tint = accentColor,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-            }
-            if (badgeCount > 0) {
-                Surface(
-                    shape = CircleShape,
-                    color = accentColor,
-                    border = BorderStroke(1.5.dp, Color(0xFF24150C))
-                ) {
-                    Text(
-                        text = if (badgeCount > 99) "99+" else badgeCount.toString(),
-                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp),
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
-                    )
-                }
-            }
-        }
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = iconTint,
+            modifier = Modifier.size(if (compact) 19.dp else 21.dp)
         )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
     }
 }
