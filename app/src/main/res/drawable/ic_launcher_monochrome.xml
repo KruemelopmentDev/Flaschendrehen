@@ -5,27 +5,32 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Dreh-Bogen in derselben Systemfarbe mit 55 % Transparenz (echte Material-You-Tiefe) -->
-    <path
-        android:pathData="M31.51,54.79 A22.50,22.50 0 0,1 54.79,31.51"
-        android:strokeWidth="3.8"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeAlpha="0.55"
-        android:strokeLineCap="round" />
-
-    <!-- Flasche (100 % Deckkraft, Etikett sauber ausgestanzt) -->
     <group
-        android:pivotX="54"
-        android:pivotY="54"
-        android:rotation="38">
+        android:translateX="3.2"
+        android:translateY="3.2">
 
+        <!-- Dreh-Bogen in derselben Systemfarbe mit 55 % Transparenz (echte Material-You-Tiefe) -->
         <path
-            android:fillColor="#FFFFFFFF"
-            android:pathData="M50.0,34.0 L58.0,34.0 Q59.2,34.0 59.2,35.2 L59.2,36.8 Q59.2,38.0 58.0,38.0 L50.0,38.0 Q48.8,38.0 48.8,36.8 L48.8,35.2 Q48.8,34.0 50.0,34.0 Z" />
+            android:pathData="M31.51,54.79 A22.50,22.50 0 0,1 54.79,31.51"
+            android:strokeWidth="3.8"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeAlpha="0.55"
+            android:strokeLineCap="round" />
 
-        <path
-            android:fillColor="#FFFFFFFF"
-            android:fillType="evenOdd"
-            android:pathData="M50.6,39.6 L57.4,39.6 L57.4,45.6 C57.6,49.0 63.0,50.5 63.0,55.0 L63.0,69.5 Q63.0,74.0 58.5,74.0 L49.5,74.0 Q45.0,74.0 45.0,69.5 L45.0,55.0 C45.0,50.5 50.4,49.0 50.6,45.6 Z M49.5,56.5 L58.5,56.5 Q60.0,56.5 60.0,58.0 L60.0,65.5 Q60.0,67.0 58.5,67.0 L49.5,67.0 Q48.0,67.0 48.0,65.5 L48.0,58.0 Q48.0,56.5 49.5,56.5 Z" />
+        <!-- Flasche (100 % Deckkraft, Etikett sauber ausgestanzt, optisch zentriert) -->
+        <group
+            android:pivotX="54"
+            android:pivotY="54"
+            android:rotation="38">
+
+            <path
+                android:fillColor="#FFFFFFFF"
+                android:pathData="M50.0,34.0 L58.0,34.0 Q59.2,34.0 59.2,35.2 L59.2,36.8 Q59.2,38.0 58.0,38.0 L50.0,38.0 Q48.8,38.0 48.8,36.8 L48.8,35.2 Q48.8,34.0 50.0,34.0 Z" />
+
+            <path
+                android:fillColor="#FFFFFFFF"
+                android:fillType="evenOdd"
+                android:pathData="M50.6,39.6 L57.4,39.6 L57.4,45.6 C57.6,49.0 63.0,50.5 63.0,55.0 L63.0,69.5 Q63.0,74.0 58.5,74.0 L49.5,74.0 Q45.0,74.0 45.0,69.5 L45.0,55.0 C45.0,50.5 50.4,49.0 50.6,45.6 Z M49.5,56.5 L58.5,56.5 Q60.0,56.5 60.0,58.0 L60.0,65.5 Q60.0,67.0 58.5,67.0 L49.5,67.0 Q48.0,67.0 48.0,65.5 L48.0,58.0 Q48.0,56.5 49.5,56.5 Z" />
+        </group>
     </group>
 </vector>
